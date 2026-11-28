@@ -7,7 +7,7 @@ description: >-
 date: 2026-11-28
 repos:
   - shopkeeper
-draft: true
+draft: false
 tags:
   - games
   - simulation
