@@ -1,0 +1,138 @@
+---
+/**
+ * /quakes/: earthquake trends near four cities, signal against noise.
+ * Unlisted for now: noindex, and nothing on the site links here.
+ * Numbers come from public/quakes/data/analysis.json, rebuilt weekly by
+ * .github/workflows/quakes-refresh.yml (scripts/quakes/).
+ */
+import Base from '../layouts/Base.astro';
+import analysis from '../../public/quakes/data/analysis.json';
+
+const STATUS = {
+  noise: { icon: '●', label: 'Within noise' },
+  unusual: { icon: '▲', label: 'Unusual' },
+  signal: { icon: '◆', label: 'Signal' },
+} as const;
+type Status = keyof typeof STATUS;
+
+const updated = new Date(analysis.generated.replace('Z', ':00Z')).toLocaleDateString('en-US', {
+  year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
+});
+const direction = (g: any) =>
+  g.kind === 'interval' ? (g.direction === 'high' ? 'rising' : 'falling')
+    : g.key === 'b' ? (g.direction === 'low' ? g.low_means : g.high_means)
+      : g.direction === 'high' ? 'above the usual range' : 'below the usual range';
+const rows = analysis.regions.map((r: any) => {
+  const bg = r.gauges.find((g: any) => g.key === 'bg12');
+  const max = r.gauges.find((g: any) => g.key === 'max');
+  const flagged = r.gauges.filter((g: any) => g.status !== 'noise');
+  return {
+    id: r.id, name: r.name, centre: r.centre, status: r.status as Status,
+    detail: flagged.length
+      ? flagged.map((g: any) => `${g.label} (${direction(g)})`).join('; ')
+      : `All ${r.gauges.length} measures inside their usual range`,
+    bg: bg ? `${bg.value} (usually ${bg.lo95} to ${bg.hi95})` : 'too few to say',
+    max: max ? `M${max.value.toFixed(1)}` : 'none',
+  };
+});
+---
+
+<Base title="Earthquake trends" description="Are earthquakes near San Francisco, Los Angeles, Seattle and New York getting more frequent or larger? Weekly-updated charts that separate signal from noise." noindex>
+  <h1>Earthquake trends: signal or noise?</h1>
+  <p>
+    After a cluster of earthquakes it is natural to ask whether things are picking up. This page asks that
+    of four cities, every week, using the USGS catalog for a 100 km circle around each: are earthquakes
+    becoming more frequent, or larger, than the region's own history says is normal?
+  </p>
+  <p class="meta">Updated {updated}. Refreshed every Monday.</p>
+
+  <div class="table-scroll">
+    <table class="qk-overview">
+      <thead>
+        <tr><th>Region</th><th>Verdict</th><th>Background quakes, last 12 months</th><th>Largest, last 12 months</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td><a href={`#${r.id}`}>{r.name}</a></td>
+            <td>
+              <span class={`qk-chip ${r.status}`}><span class="ic">{STATUS[r.status].icon}</span>{STATUS[r.status].label}</span>
+              <div class="g-note">{r.detail}</div>
+            </td>
+            <td>{r.bg}</td>
+            <td>{r.max}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How to read this</h2>
+  <ul>
+    <li>
+      <strong>Background</strong> means earthquakes with aftershocks and swarms removed: each sequence
+      counts once, as its largest quake. Sequences come and go; a change in the background rate is what
+      would matter.
+    </li>
+    <li>
+      <span class="qk-chip noise"><span class="ic">●</span>Within noise</span> The value is inside the range
+      that held in 95% of comparable past periods. Nothing to see.
+    </li>
+    <li>
+      <span class="qk-chip unusual"><span class="ic">▲</span>Unusual</span> Outside that range. Chance
+      alone puts about 1 measure in 20 here, and this page tracks about 30, so expect one or two at any time.
+    </li>
+    <li>
+      <span class="qk-chip signal"><span class="ic">◆</span>Signal</span> Outside the range that held
+      99.7% of the time. Chance alone does this about once in 370 tries.
+    </li>
+  </ul>
+
+  <div id="quakes-app" class="qk"><p class="meta">Loading charts…</p></div>
+  <noscript><p>The charts need JavaScript. The data is linked below.</p></noscript>
+
+  <h2>How this works</h2>
+  <ul>
+    <li>
+      <strong>Data.</strong> Every earthquake of magnitude 2 or more since {analysis.start.slice(0, 4)} within
+      {analysis.radius_km} km of each city centre, from the
+      <a href="https://earthquake.usgs.gov/fdsnws/event/1/" rel="noopener">USGS earthquake catalog</a>.
+      A script downloads the whole catalog again each week, because USGS revises past events, and saves
+      our own copy:
+      {analysis.regions.map((r: any, i: number) => (
+        <Fragment>{i > 0 && ', '}<a href={`/quakes/data/${r.id}.csv`}>{r.name}</a></Fragment>
+      ))}. The computed numbers are in <a href="/quakes/data/analysis.json">analysis.json</a>.
+    </li>
+    <li>
+      <strong>Removing sequences.</strong> Working from the largest earthquake down, every smaller one
+      inside a distance and time window that grows with magnitude joins that earthquake's sequence
+      (Gardner and Knopoff, 1974). What remains is chained into swarms when five or more quakes fall
+      within 5 km and 7 days of a neighbour. A large earthquake's window is wide, so the background
+      count dips for a year or two after one; that is the method, not the Earth.
+    </li>
+    <li>
+      <strong>Usual ranges.</strong> For counts, the spread of the same count over every earlier
+      12-month (or 3-month) period, fitted with a negative binomial distribution so that years
+      which vary more than pure chance widen the range. For the size mix, the spread across earlier
+      24-month periods. For the largest quake, the range implied by the long-run rate and size mix.
+    </li>
+    <li>
+      <strong>Trends.</strong> The Theil-Sen slope of the yearly background count, with a Mann-Kendall
+      test. A trend is a signal only if its 99.7% uncertainty range excludes zero.
+    </li>
+    <li>
+      <strong>Limits.</strong> Rates and ranges start in 1985 (2001 for New York, where the catalog
+      misses small earthquakes before then and there are too few for trend tests). None of this
+      forecasts anything: a flat background rate does not mean a large earthquake is less likely, and
+      "one this size or larger every N years" is an average from small quakes, not a schedule.
+    </li>
+  </ul>
+  <p class="meta">
+    Code: <a href="https://github.com/AndyFooBlah/andrewbrook-dev/tree/main/scripts/quakes">scripts/quakes</a>.
+    Earthquake data courtesy of the U.S. Geological Survey.
+  </p>
+</Base>
+
+<script>
+  import '../scripts/quakes.js';
+</script>

@@ -1,0 +1,43 @@
+name: Quakes data refresh
+
+# /quakes/ tracks earthquake rates near four cities. Every Monday this downloads
+# the USGS catalog again (USGS revises past events, so the whole catalog, not just
+# the new week), saves our copy under public/quakes/data/, recomputes the analysis,
+# commits both and dispatches the deploy. Pushes made with GITHUB_TOKEN do not
+# trigger other workflows; workflow_dispatch does. If USGS is unreachable the run
+# fails, GitHub emails the failure, and the page keeps last week's data.
+
+on:
+  schedule:
+    - cron: '23 10 * * 1'   # Mondays, 03:23 PDT / 02:23 PST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: quakes-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Download the catalog
+        run: python3 scripts/quakes/fetch.py
+      - name: Recompute the analysis
+        run: python3 scripts/quakes/analyze.py
+      - name: Commit and deploy if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add public/quakes/data
+          if git diff --cached --quiet; then echo "unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Quakes: weekly data refresh"
+          git push
+          gh workflow run deploy.yml --ref main
