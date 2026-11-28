@@ -3,11 +3,8 @@
 
 const NS = 'http://www.w3.org/2000/svg';
 const DAY = 864e5;
-const STATUS = {
-  noise: { icon: '●', label: 'Within noise' },
-  unusual: { icon: '▲', label: 'Unusual' },
-  signal: { icon: '◆', label: 'Signal' },
-};
+import { STATUS, statusIcon, regionDirection } from './quakes-status.js';
+
 
 const svgEl = (tag, attrs = {}, parent, text) => {
   const n = document.createElementNS(NS, tag);
@@ -233,7 +230,7 @@ function rolling(parent, r, st, now) {
       [`${fmtNum(bgRoll[i])} background`, 'v'],
       ...(st.bgOnly ? [] : [[`${fmtNum(allRoll[i])} in all`]]),
       [`Usual range ${band.lo95} to ${band.hi95}`, 'dim'],
-      [i < r.first_band_bin + 11 ? `Before ${r.complete_from}: catalog less complete` : `${STATUS[s].icon} ${STATUS[s].label}`, `st ${s}`]]);
+      [i < r.first_band_bin + 11 ? `Before ${r.complete_from}: catalog less complete` : `${statusIcon(s, bgRoll[i] > band.hi95 ? 'high' : 'low')} ${STATUS[s].label}`, `st ${s}`]]);
   };
   hit.addEventListener('pointermove', move);
   hit.addEventListener('pointerdown', move);
@@ -270,7 +267,7 @@ function yearlyMax(parent, r) {
     const big = r.m6.find((q) => Math.abs(q.t - y.t) < 1);
     if (big) svgEl('text', { x, y: cy - 9, class: 'qk-label', 'text-anchor': x > f.x1 - 60 ? 'end' : 'middle' }, f.svg, `${mag(big.mag)} ${big.name}`);
     const show = () => showTip(tip, plot, x, cy, [[mag(y.mag), 'v'], [fmtDate(y.t)], [y.place],
-      [`Expected ${mag(gr.lo95)} to ${mag(gr.hi95)}`, 'dim'], [`${STATUS[s].icon} ${s === 'noise' ? 'Within the expected range' : s === 'unusual' ? 'Outside the 95% range' : 'Outside the 99.7% range'}`, `st ${s}`]]);
+      [`Expected ${mag(gr.lo95)} to ${mag(gr.hi95)}`, 'dim'], [`${statusIcon(s, y.mag > gr.hi95 ? 'high' : 'low')} ${s === 'noise' ? 'Within the expected range' : s === 'unusual' ? 'Outside the 95% range' : 'Outside the 99.7% range'}`, `st ${s}`]]);
     c.addEventListener('pointerenter', show);
     c.addEventListener('focus', show);
     c.addEventListener('pointerleave', () => { tip.hidden = true; });
@@ -318,9 +315,9 @@ function directionText(g) {
   return g.direction === 'high' ? 'above the usual range' : 'below the usual range';
 }
 
-function chip(parent, status, extra) {
+function chip(parent, status, extra, dir) {
   const c = h('span', `qk-chip ${status}`, parent);
-  h('span', 'ic', c, STATUS[status].icon);
+  h('span', 'ic', c, statusIcon(status, dir));
   c.appendChild(document.createTextNode(STATUS[status].label + (extra ? `: ${extra}` : '')));
   return c;
 }
@@ -358,7 +355,7 @@ function gauges(parent, r) {
     const sign = g.kind === 'interval' && g.value > 0 ? '+' : '';
     h('td', 'g-value', tr, `${sign}${g.prefix || ''}${fmtNum(g.value, g.digits)}${g.unit === '% per year' ? '% / yr' : ''}`);
     gaugeBar(h('td', 'g-bar', tr), g);
-    chip(h('td', '', tr), g.status, directionText(g));
+    chip(h('td', '', tr), g.status, directionText(g), g.direction);
   }
 }
 
@@ -446,7 +443,7 @@ if (root) {
     segmented(controls, 'Size', Object.keys(r.monthly).map((k) => [Number(k), `M${k}+`]), () => st.th, (v) => { st.th = v; });
 
     const sum = h('p', 'qk-summary', root);
-    chip(sum, r.status);
+    chip(sum, r.status, '', regionDirection(r));
     const flagged = r.gauges.filter((g) => g.status !== 'noise');
     sum.appendChild(document.createTextNode(flagged.length
       ? ` ${flagged.length} of ${r.gauges.length} measures outside the usual range: ${flagged.map((g) => `${g.label.toLowerCase()} (${directionText(g)})`).join('; ')}.`

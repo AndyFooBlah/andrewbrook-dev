@@ -8,11 +8,8 @@
 import Base from '../layouts/Base.astro';
 import analysis from '../../public/quakes/data/analysis.json';
 
-const STATUS = {
-  noise: { icon: '●', label: 'Within noise' },
-  unusual: { icon: '▲', label: 'Unusual' },
-  signal: { icon: '◆', label: 'Signal' },
-} as const;
+import { STATUS, statusIcon, regionDirection } from '../scripts/quakes-status.js';
+
 type Status = keyof typeof STATUS;
 
 const updated = new Date(analysis.generated.replace('Z', ':00Z')).toLocaleDateString('en-US', {
@@ -28,6 +25,7 @@ const rows = analysis.regions.map((r: any) => {
   const flagged = r.gauges.filter((g: any) => g.status !== 'noise');
   return {
     id: r.id, name: r.name, centre: r.centre, status: r.status as Status,
+    icon: statusIcon(r.status, regionDirection(r)),
     detail: flagged.length
       ? flagged.map((g: any) => `${g.label} (${direction(g)})`).join('; ')
       : `All ${r.gauges.length} measures inside their usual range`,
@@ -56,7 +54,7 @@ const rows = analysis.regions.map((r: any) => {
           <tr>
             <td><a href={`#${r.id}`}>{r.name}</a></td>
             <td>
-              <span class={`qk-chip ${r.status}`}><span class="ic">{STATUS[r.status].icon}</span>{STATUS[r.status].label}</span>
+              <span class={`qk-chip ${r.status}`}><span class="ic">{r.icon}</span>{STATUS[r.status].label}</span>
               <div class="g-note">{r.detail}</div>
             </td>
             <td>{r.bg}</td>
@@ -79,12 +77,14 @@ const rows = analysis.regions.map((r: any) => {
       that held in 95% of comparable past periods. Nothing to see.
     </li>
     <li>
-      <span class="qk-chip unusual"><span class="ic">▲</span>Unusual</span> Outside that range. Chance
+      <span class="qk-chip unusual"><span class="ic">◆</span>Unusual</span> Outside that range. Chance
       alone puts about 1 measure in 20 here, and this page tracks about 30, so expect one or two at any time.
     </li>
     <li>
-      <span class="qk-chip signal"><span class="ic">◆</span>Signal</span> Outside the range that held
-      99.7% of the time. Chance alone does this about once in 370 tries.
+      <span class="qk-chip signal"><span class="ic">↑</span>Signal</span>
+      <span class="qk-chip signal"><span class="ic">↓</span>Signal</span> Outside the range that held
+      99.7% of the time. Chance alone does this about once in 370 tries. The arrow shows the direction:
+      above the usual range or rising, below it or falling.
     </li>
   </ul>
 
