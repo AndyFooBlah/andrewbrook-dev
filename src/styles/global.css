@@ -345,16 +345,17 @@ th { font-weight: 650; color: var(--ink-2); white-space: nowrap; }
 
 /* ---------------------------------------------------------------- quakes */
 /* /quakes/: charts are drawn by src/scripts/quakes.js. Status colours are
-   fixed in both themes and always come with an icon and a label. */
+   fixed in both themes and always come with an icon and a label. A signal is neutral ink with an
+   arrow for its direction, not a warning colour: it may be a decline. */
 
-.qk, .qk-overview { --st-unusual: #fbb315; --st-signal: #dc3c3d; --band-95: color-mix(in srgb, var(--ink-3) 30%, transparent); --band-997: color-mix(in srgb, var(--ink-3) 13%, transparent); }
+.qk, .qk-overview { --st-unusual: #fbb315; --st-signal: var(--ink); --band-95: color-mix(in srgb, var(--ink-3) 30%, transparent); --band-997: color-mix(in srgb, var(--ink-3) 13%, transparent); }
 
 .qk-chip { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8125rem; font-weight: 600; line-height: 1.3; padding: 0.1rem 0.5rem 0.1rem 0.4rem; border: 1px solid var(--border); border-radius: 999px; color: var(--ink); background: var(--surface-2); white-space: nowrap; }
 .qk-chip .ic { font-size: 0.7rem; color: var(--ink-3); }
 .qk-chip.unusual .ic { color: #fbb315; }
-.qk-chip.signal .ic { color: #dc3c3d; }
+.qk-chip.signal .ic { color: var(--ink); font-size: 0.95rem; font-weight: 700; line-height: 1; }
 .qk-chip.unusual { border-color: #fbb315; }
-.qk-chip.signal { border-color: #dc3c3d; }
+.qk-chip.signal { border-color: var(--ink); }
 td .qk-chip { white-space: normal; }
 .g-note { font-size: 0.8125rem; color: var(--ink-3); line-height: 1.35; margin-top: 0.2rem; }
 .qk-overview td { vertical-align: top; }
