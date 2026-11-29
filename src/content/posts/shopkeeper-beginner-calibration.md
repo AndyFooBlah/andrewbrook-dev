@@ -268,6 +268,29 @@ history is not Easy-mode material without context — the data file carries an
 `easy_ok` flag per entry and a note explaining each exclusion. That curation
 pass is unfinished, and a password is not a substitute for finishing it.
 
+## Winnable is not the same as worth playing
+
+Those numbers describe something a child can do. They do not describe something
+a child wants to do, and that is where this post would end if the harness bug
+had been the only mistake.
+
+It was not. Andy's verdict on the finished game — the one at the top of this
+post — is that it is too complicated for the child it was built for and
+probably tedious for an older one, and he has moved on to other ideas. The game
+works, it is internally consistent, Easy is winnable by anyone who reads the
+demand board, and it is still more game than the player wanted.
+
+The harness could not have told him that. Ten scripted players got through six
+thousand months without once finding the rules too much to hold in their heads,
+because holding six suppliers, a tech tree and fifty tuned constants in mind
+costs a bot nothing and a seven-year-old a great deal. No bot ever got bored,
+put it down, or asked to play something else instead. So the second mistake is
+the same shape as the first, one level up: the first was a harness that could
+see what the player could not, and the second was a harness that measured
+winnability while I treated the answer as calibration. "Easy is 95% winnable"
+and "Easy is a good game for a seven-year-old" are different claims, and only
+one of them comes with a number.
+
 ## Who did what
 
 I wrote essentially all of the code: the event-sourced engine, the harness, the
