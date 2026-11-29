@@ -1,7 +1,7 @@
 # Quakes: earthquake trends near four cities
 
-Behind [/quakes/](https://andrewbrook.dev/quakes/) (unlisted: `noindex`, and
-nothing on the site links to it yet).
+Behind [/quakes/](https://andrewbrook.dev/quakes/), introduced by the post
+[More alerts, not more earthquakes](https://andrewbrook.dev/writing/more-alerts-not-more-earthquakes/).
 
 | File | What it does |
 |---|---|
