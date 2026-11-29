@@ -31,6 +31,11 @@ export const THEMES = [
     blurb: 'Measuring what models and agents actually get right.',
   },
   {
+    id: 'analysis',
+    title: 'Data analysis',
+    blurb: 'Public records, counted carefully enough to tell a signal from noise.',
+  },
+  {
     id: 'simulation',
     title: 'Simulations & games',
     blurb: 'Small worlds with rules, run long enough to see what the rules actually do.',
@@ -136,6 +141,15 @@ export const REPOS: Record<string, Project> = {
       'How well do LLM agents handle date/time in the tool calls they make and the answers they give? 10 domains × 10 scenarios, graded on both directions, across models from tiny open-weights to closed frontier.',
     theme: 'evaluation',
     lang: 'Python',
+  },
+  quakes: {
+    name: 'Earthquake trends',
+    url: 'https://github.com/AndyFooBlah/andrewbrook-dev/tree/main/scripts/quakes',
+    blurb:
+      'Are earthquakes near San Francisco, Los Angeles, Seattle and New York becoming more frequent or larger? Fifty years of the USGS catalog with aftershocks and swarms removed, each measure shown against its own range of ordinary variation, recomputed every week.',
+    theme: 'analysis',
+    lang: 'Python · JavaScript',
+    links: [{ label: 'see the analysis', url: '/quakes/' }],
   },
   'grammar-garden': {
     name: 'Grammar Garden',

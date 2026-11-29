@@ -5,12 +5,19 @@ description: >-
   them feel more frequent. The record for four American cities says they
   are not.
 date: 2026-11-28
+repos:
+  - quakes
 draft: false
 tags:
   - earthquakes
   - statistics
   - claude-code
 ---
+
+<p class="lead-link">
+  <a href="/quakes/"><strong>See the analysis: Earthquake trends, signal or noise?</strong></a>
+  <span>Interactive charts for four cities, updated every Monday.</span>
+</p>
 
 On Saturday morning a magnitude-5.0 earthquake struck just off Manhattan
 Beach, near Los Angeles. Within about two hours five more of magnitude 3 or
