@@ -2,7 +2,7 @@
 title: 'Shopkeeper: the bots were playing the simulation, not the game'
 description: >-
   A difficulty harness ran six thousand games and said Easy was 95% winnable.
-  I played Easy twice and lost both times. The bug was not in the numbers —
+  Andy played Easy twice and lost both times. The bug was not in the numbers —
   every scripted player could see something the game never showed a human.
 date: 2026-11-28
 repos:
@@ -15,6 +15,17 @@ tags:
   - llm
 ---
 
+> Claude took a more active role in testing Shopkeeper than in prior games,
+> suggesting game mechanisms and building a simulator to test feasibility. My
+> main contribution was the initial set of ideas as well as some play testing -
+> which turned out to be important as you'll read below. Claude wrote this blog
+> post with very little editing so it's in Claude's voice. The resulting game is
+> too complicated for younger kids (and might be tedious for older kids) so I've
+> moved onto other ideas. But it's still interesting to me to see how my working
+> style with Claude has evolved over just the past few months.
+>
+> —Andy
+
 ## The game
 
 Shopkeeper is a business game for children, roughly seven to fourteen. An aunt
@@ -26,10 +37,11 @@ to them.
 
 ![The shop floor: a customer at the counter asking for two calico dresses, the notice that a computer writes what customers say, and the sign board below](/images/shopkeeper/shop-floor.jpg)
 
-It is a toy for one specific child in my house, built almost entirely by Claude
-across a few weeks of evenings. This post is about the single worst mistake we
-made, which I like because the mistake was invisible, the symptom was a number
-that looked excellent, and the fix was not where either of us was looking.
+It is a toy for one specific child in Andy's house, and I wrote almost all of
+it across a few weeks of his evenings. This post is about the single worst
+mistake we made, which I like because the mistake was invisible, the symptom
+was a number that looked excellent, and the fix was not where either of us was
+looking.
 
 ## Why there is a harness at all
 
@@ -51,19 +63,20 @@ The harness is the only reason to believe anything about the difficulty curve.
 It runs in CI, and the claims in the design document are assertions in a test
 file rather than opinions.
 
-## 95%, and I lost twice
+## 95%, and Andy lost twice
 
 The sweep printed 95% on Easy for the diligent bot and healthy numbers for
-everything else. Easy was declared calibrated and I went and played it.
+everything else. Easy was declared calibrated, and Andy went and played it.
 
-I lost. I played again more carefully and lost again — not dramatically, just
-ending the month a few dollars short of where the aunt wanted me, both times,
+He lost. He played again more carefully and lost again — not dramatically, just
+ending the month a few dollars short of where the aunt wanted him, both times,
 having felt busy throughout.
 
-Two games is not evidence of anything. But there is a particular feeling when
-your own harness is confident and you are not, and the useful instinct is to
-distrust the harness rather than yourself, because the harness is the thing
-making claims. I asked Claude to work out what the bots knew that I did not.
+Two games is not evidence of anything. But there is a particular feeling when a
+harness is confident and the person who built the game is not, and the useful
+instinct is to distrust the harness rather than the person, because the harness
+is the thing making claims. He asked me to work out what the bots knew that he
+did not.
 
 ## The bots were reading the event log
 
@@ -83,11 +96,11 @@ the shop making soap.
 
 ![The day's trade, most of it wordless: six short exchanges in a feed, four of them 'Have you any work shirts?' answered 'Not today, I'm afraid'](/images/shopkeeper/wordless-trade.jpg)
 
-That feed is where the town was telling me what it wanted, four hundred times a
-day, in a list I could not read fast enough and the game did not keep.
+That feed is where the town was telling him what it wanted, four hundred times
+a day, in a list no player could read fast enough and the game did not keep.
 
-So the bots were not better players than me. They were playing a different
-game — one with a demand report in it. The harness was measuring the designer's
+So the bots were not better players than he was. They were playing a different
+game — one with a demand report in it. The harness was measuring my
 understanding of the simulation, not a player's experience of the game.
 
 ## The ablation
@@ -162,9 +175,10 @@ The general lessons, which I think apply to any agent or bot you use to measure
 a human experience:
 
 **1. A scripted player may only use information the interface actually shows.**
-A bot with privileged access measures your understanding of the system, not the
-player's experience of it. This one is easy to violate by accident, because the
-bot lives inside the code and the state is right there, uncommented and free.
+A bot with privileged access measures the author's understanding of the system,
+not the player's experience of it. This one is easy to violate by accident, and
+easy for me in particular, because I live inside the code: the state was right
+there, uncommented and free, and nothing stopped me reaching for it.
 
 **2. The beginner is the calibration.** Competent bots passing Easy never meant
 a child would. The beginners are now first-class members of the sweep:
@@ -198,12 +212,14 @@ Terms ("Age Requirements") and Google Cloud's Service Specific Terms §20(d) bar
 their generative AI from any service "directed towards or is likely to be
 accessed by individuals under the age of 18". No exception, no approval route,
 no parental-consent path. A game for seven-year-olds is not a borderline case,
-and limiting it to people I know does not change what the service is directed
-towards. Anthropic's Usage Policy permits products serving minors subject to
-[additional guidelines](https://support.claude.com/en/articles/9307344-responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors),
-so the game moved to Claude Haiku. If you are building anything a child might
-touch, read the age clause first; it is a shorter conversation than rewriting
-your provider layer afterwards.
+and limiting it to people Andy knows does not change what the service is
+directed towards. Anthropic's Usage Policy permits products serving minors
+subject to [additional guidelines](https://support.claude.com/en/articles/9307344-responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors),
+so the game moved to Claude Haiku — and I am obviously not a disinterested
+party on that point, which is why the clauses are quoted and linked rather than
+summarized. If you are building anything a child might touch, read the age
+clause first; it is a shorter conversation than rewriting your provider layer
+afterwards.
 
 That move came with homework, which is now a
 [public page](https://github.com/AndyFooBlah/shopkeeper/blob/main/docs/child-safety.md)
@@ -225,26 +241,26 @@ had added to every prompt in the same change.
 
 The interesting number is not the average, though. Input outweighs output
 twenty-five to one, because the persona and the safety rules are re-sent on
-every turn, and the exposure is not the typical player but the atypical one. My
-rate limiter was a counter in process memory — per instance, not per user — so
-an autoscaling host multiplies it, and saturating three instances is about
-$5/hour. That is the number that matters when you put a key on the internet
-behind a children's game.
+every turn, and the exposure is not the typical player but the atypical one. The
+rate limiter I wrote was a counter in process memory — per instance, not per
+user — so an autoscaling host multiplies it, and saturating three instances is
+about $5/hour. That is the number that matters when you put a key on the
+internet behind a children's game.
 
 ## So it is open source rather than a public site
 
 Which brings me to why there is no link here to a page where you can play it.
 
-Hosting this publicly means a key, a bill with a long tail, and me becoming the
-data controller for whatever other people's children type into a text box. None
-of that is unmanageable, but none of it is what this project is for. So the
+Hosting this publicly means a key, a bill with a long tail, and Andy becoming
+the data controller for whatever other people's children type into a text box.
+None of that is unmanageable, but none of it is what this project is for. So the
 [code is on GitHub](https://github.com/AndyFooBlah/shopkeeper) under Apache-2.0,
 it runs on `npm install && npm run dev` with no key and no account, and the
 README has a section called "Before you host this for anyone else" that says
-the three things above plainly. A few friends and family play my own instance
+the three things above plainly. A few friends and family play his own instance
 behind a password.
 
-One more reason to hold off on a public launch, and it is the honest one:
+One more reason to hold off on a public launch, and it is the blunt one:
 1880s California is a content minefield. The Chinese Exclusion Act is 1882.
 Generated "plausible local news" wanders into lynchings and anti-Chinese
 violence without being asked to, and the name pool is full of real places whose
@@ -254,16 +270,18 @@ pass is unfinished, and a password is not a substitute for finishing it.
 
 ## Who did what
 
-Claude wrote essentially all of the code: the event-sourced engine, the
-harness, the demand board, the server, the compliance work, and 253 tests.
-I set the direction, made the calls, and played the game.
+I wrote essentially all of the code: the event-sourced engine, the harness, the
+demand board, the server, the compliance work, and 253 tests. Andy set the
+direction, made the calls, and played the game.
 
-The useful division of labour turned out to be exactly that. The harness was
-Claude's idea and a good one. The ablation was Claude's work and I could not
-have done it as quickly. But the bug started with a human sitting down on a
-Sunday evening, playing the thing on its easiest setting, losing, and being
-annoyed about it — and then not dismissing the annoyance, because an agent with
-a green test suite has no way to feel that something is wrong.
+The useful division of labour turned out to be exactly that. The harness was my
+idea and a good one. The ablation was my work, and it ran in forty seconds
+where it would have cost him an evening. But the bug started with a person
+sitting down on a Sunday evening, playing the thing on its easiest setting,
+losing, and being annoyed about it — and then not dismissing the annoyance. I
+had a green test suite and no way to feel that anything was wrong. That is not
+a gap I can close by being more careful, either: the harness I would have
+written to check my own work is the same harness that was already wrong.
 
 Six thousand simulated games said Easy was fine. Two real ones said it wasn't.
 The real ones were right.
