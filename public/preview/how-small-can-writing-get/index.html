@@ -397,7 +397,7 @@ const tip=$('#tip');function hover(n,h){n.style.cursor='default';const mv=e=>{ti
 // spread across scripts
 (function(){const s=$('#f-spread');const N=['German','Russian','Arabic','Hindi','Japanese','Korean','Hebrew','Thai','Amharic','Chinese'];
  const R=[['Symbols',[1.17,1.01,.82,1.07,.44,.52,.77,.92,.68,.34]],['Information',[1.19,1.08,.85,1.18,.80,.82,.79,1.14,.93,.70]],['Bits to draw',[1.21,1.09,.92,1.24,1.08,1.00,.72,1.01,1.02,1.10]],['Area, same em height',[1.20,1.14,1.00,1.06,1.00,.89,.77,1.02,.87,.77]],['Area, every stroke kept',[1.20,1.49,1.72,1.56,1.68,1.47,.69,2.17,.86,1.60]],['Area, smallest complete font',[1.17,1.48,4.53,2.06,1.16,1.17,1.12,2.38,4.40,.88]]];
- const lo=Math.log(.3),hi=Math.log(5.2),X=v=>232+(Math.log(v)-lo)/(hi-lo)*600,top=10,H=48;
+ const lo=Math.log(.3),hi=Math.log(5.2),X=v=>232+(Math.log(v)-lo)/(hi-lo)*570,top=10,H=48;
  el('rect',{x:X(.8),y:top,width:X(1.25)-X(.8),height:R.length*H,fill:'var(--wash)'},s);
  [.3,.5,.8,1,1.25,2,3,5].forEach(v=>{el('line',{x1:X(v),x2:X(v),y1:top,y2:top+R.length*H,stroke:v===1?'var(--soft)':'var(--grid)'},s);txt(s,X(v),top+R.length*H+18,v,{'text-anchor':'middle'})});
  txt(s,X(1),top+R.length*H+38,'index, English = 1.00 (evenly spaced by ratio)',{'text-anchor':'middle'});
