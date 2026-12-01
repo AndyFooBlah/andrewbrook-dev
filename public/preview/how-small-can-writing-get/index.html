@@ -415,7 +415,7 @@ const tip=$('#tip');function hover(n,h){n.style.cursor='default';const mv=e=>{ti
    sc.textContent=k==='small'?l.font:k==='crit'?l.script+', em '+l.em2+' px':l.script;lab.append(a,sc);
    const pic=document.createElement('div');pic.className='vp';
    if(k==='text'){const t=document.createElement('div');t.className='vt';t.lang=l.id;t.dir=l.rtl?'rtl':'ltr';t.textContent=r.text;pic.append(t)}
-   else if(k==='draw'){const[bx,by,bw,bh]=r.draw.box,pe=Math.min(40,Math.max(18,(rows.clientWidth||h.clientWidth)/(Math.max(...L.map(q=>s[q.id].draw.box[2]))/100))),g=el('svg',{viewBox:`${bx} ${by} ${bw} ${bh}`,width:bw/100*pe,height:bh/100*pe,class:'vd',role:'img','aria-label':l.name+': '+r.text+', drawn from pen instructions'});
+   else if(k==='draw'){const[bx,by,bw,bh]=r.draw.box,pe=Math.min(40,Math.max(10,(rows.clientWidth||h.clientWidth)/(Math.max(...L.map(q=>s[q.id].draw.box[2]))/100))),g=el('svg',{viewBox:`${bx} ${by} ${bw} ${bh}`,width:bw/100*pe,height:bh/100*pe,class:'vd',role:'img','aria-label':l.name+': '+r.text+', drawn from pen instructions'});
     el('path',{d:r.draw.d,fill:'none',stroke:'currentColor','stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round','vector-effect':'non-scaling-stroke'},g);pic.append(g)}
    else if(k==='code'){const b=document.createElement('div');b.className='vb';b.textContent=r.code;b.setAttribute('aria-label',r.code.length+' bits');pic.append(b)}
    else{const g=r[k][3]==='g4'?pxcanvas(r[k],z,l.name+': '+r.text):pxsvg(r[k],z,{label:l.name+': '+r.text});pic.append(g)}
