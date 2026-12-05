@@ -3,7 +3,7 @@ title: 'An introduction to American pop music'
 description: >-
   An interactive history of American popular music in twelve eras and 116
   recordings, each tied to the events, movements and technologies around it.
-date: 2026-12-04
+date: 2026-11-27
 repos:
   - american-pop-history
 draft: false
