@@ -46,6 +46,11 @@ export const THEMES = [
     blurb: 'Making something from pictures that were never meant to be a project.',
   },
   {
+    id: 'history',
+    title: 'History',
+    blurb: 'Stories of the past told through its own records.',
+  },
+  {
     id: 'site',
     title: 'This site',
     blurb: '',
@@ -175,6 +180,15 @@ export const REPOS: Record<string, Project> = {
       'Timelapses from years of casual, handheld phone photos of one view: finds the shots, aligns them to a reference, removes people, picks one a day, evens out the exposure, and orders them by date or by the height of the sun. Can retime the result to a music track.',
     theme: 'media',
     lang: 'Python',
+  },
+  'american-pop-history': {
+    name: 'Introduction to American Pop Music',
+    url: 'https://github.com/AndyFooBlah/american-pop-history',
+    blurb:
+      'An interactive history of American popular music in twelve eras and 116 recordings, each tied to the events and movements around it, with narrated stories, timelines, Spotify playlists and links to videos.',
+    theme: 'history',
+    lang: 'TypeScript',
+    links: [{ label: 'visit the site', url: 'https://american-pop-history.web.app' }],
   },
   'andrewbrook-dev': {
     name: 'andrewbrook-dev',
