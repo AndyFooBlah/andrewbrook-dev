@@ -165,6 +165,15 @@ export const REPOS: Record<string, Project> = {
     lang: 'TypeScript',
     links: [{ label: 'play it', url: 'https://andyfooblah.github.io/grammar-garden/' }],
   },
+  watershed: {
+    name: 'Watershed',
+    url: 'https://github.com/AndyFooBlah/watershed',
+    blurb:
+      'A landscape-and-water sandbox in the browser. Dig channels, raise levees and build sluice gates while rain, snowmelt, erosion and growing crops respond, under five climates from monsoon to alpine.',
+    theme: 'simulation',
+    lang: 'TypeScript',
+    links: [{ label: 'play it', url: 'https://andyfooblah.github.io/watershed/' }],
+  },
   'wind-spirit': {
     name: 'Wind Spirit',
     url: 'https://github.com/AndyFooBlah/wind-spirit',
