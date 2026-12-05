@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "first": "2026-09-25",
- "last": "2026-12-03",
+ "last": "2026-12-04",
  "visit_gap_min": 20,
  "species": [
   {
    "name": "cat",
-   "visits": 132,
-   "days": 57
+   "visits": 135,
+   "days": 58
   },
   {
    "name": "raccoon",
@@ -21,8 +21,8 @@
   },
   {
    "name": "unidentified animal",
-   "visits": 40,
-   "days": 26
+   "visits": 41,
+   "days": 27
   },
   {
    "name": "opossum",
@@ -51,6 +51,13 @@
   }
  ],
  "days": [
+  {
+   "date": "2026-12-04",
+   "visits": {
+    "cat": 3,
+    "unidentified animal": 1
+   }
+  },
   {
    "date": "2026-12-03",
    "visits": {
