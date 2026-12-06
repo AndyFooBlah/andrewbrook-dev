@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "models": [
   "claude-opus-5-5",
+  "claude-fable-5-2",
   "claude-opus-5",
   "claude-fable-5-1",
   "claude-fable-5",
-  "claude-fable-5-2",
   "claude-opus-4-7",
   "claude-opus-4-8",
   "claude-haiku-5-5",
@@ -2740,7 +2740,7 @@
    },
    "chore_minutes": 162,
    "spend": {
-    "claude": 122.15,
+    "claude": 122.04,
     "jev": 0.0,
     "cloud": 161.57,
     "other": 0.0
@@ -2774,49 +2774,49 @@
   },
   {
    "week": "2026-11-30",
-   "ai_added": 42,
-   "ai_deleted": 18,
-   "hand_added": 4365,
-   "hand_deleted": 120,
-   "ai_commits": 22,
-   "hand_commits": 10,
-   "claude_minutes": 543,
-   "sessions": 16,
+   "ai_added": 6783,
+   "ai_deleted": 105,
+   "hand_added": 5012,
+   "hand_deleted": 202,
+   "ai_commits": 45,
+   "hand_commits": 13,
+   "claude_minutes": 894,
+   "sessions": 22,
    "web_sessions": 0,
    "chores": {
     "terminal": 0,
-    "cloud-infra": 1,
-    "secrets-auth": 2,
+    "cloud-infra": 2,
+    "secrets-auth": 3,
     "accounts-billing": 0,
     "dns-deploy": 0,
-    "manual-testing": 2,
-    "other": 0
+    "manual-testing": 4,
+    "other": 1
    },
-   "chore_minutes": 26,
+   "chore_minutes": 89,
    "spend": {
-    "claude": 10.54,
+    "claude": 17.31,
     "jev": 0.0,
-    "cloud": 107.99,
+    "cloud": 137.73,
     "other": 0.0
    },
    "tokens": {
     "claude-fable-5-2": {
-     "input": 696,
-     "output": 292359,
-     "cache_read": 41044927,
-     "cache_write": 2393328
+     "input": 4908,
+     "output": 3987495,
+     "cache_read": 374275135,
+     "cache_write": 13918491
     },
     "claude-opus-5-5": {
-     "input": 1956,
-     "output": 847937,
-     "cache_read": 201417845,
-     "cache_write": 4920652
+     "input": 2916,
+     "output": 1180952,
+     "cache_read": 307864876,
+     "cache_write": 8507079
     },
     "claude-haiku-5-5": {
-     "input": 56,
-     "output": 48938,
-     "cache_read": 387960,
-     "cache_write": 326840
+     "input": 86,
+     "output": 77561,
+     "cache_read": 635928,
+     "cache_write": 597288
     }
    }
   }
