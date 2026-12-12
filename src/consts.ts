@@ -174,6 +174,15 @@ export const REPOS: Record<string, Project> = {
     lang: 'TypeScript',
     links: [{ label: 'play it', url: 'https://andyfooblah.github.io/watershed/' }],
   },
+  'spin-dress-up': {
+    name: 'Spin-the-wheel dress-up',
+    url: 'https://github.com/AndyFooBlah/spin-dress-up',
+    blurb:
+      'A storybook dress-up game designed by a seven-year-old. A pink-and-blue wheel with a spinning arrow decides the colors of two girls\' hair, gowns and high heels before they win the trophy at a royal ball.',
+    theme: 'simulation',
+    lang: 'HTML · JavaScript',
+    links: [{ label: 'play it', url: 'https://spin-dress-up-game.web.app' }],
+  },
   'wind-spirit': {
     name: 'Wind Spirit',
     url: 'https://github.com/AndyFooBlah/wind-spirit',
