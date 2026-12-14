@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12",
+ "generated": "2026-12-13",
  "models": [
   "claude-opus-5-5",
   "claude-fable-5-2",
@@ -2741,7 +2741,7 @@
    },
    "chore_minutes": 162,
    "spend": {
-    "claude": 119.46,
+    "claude": 121.06,
     "jev": 0.0,
     "cloud": 161.57,
     "other": 0.0
@@ -2795,7 +2795,7 @@
    },
    "chore_minutes": 151,
    "spend": {
-    "claude": 24.69,
+    "claude": 25.54,
     "jev": 0.0,
     "cloud": 160.56,
     "other": 0.0
@@ -2823,43 +2823,43 @@
   },
   {
    "week": "2026-12-07",
-   "ai_added": 279140,
-   "ai_deleted": 12091,
+   "ai_added": 281676,
+   "ai_deleted": 12152,
    "hand_added": 0,
    "hand_deleted": 0,
-   "ai_commits": 894,
+   "ai_commits": 910,
    "hand_commits": 0,
-   "claude_minutes": 2252,
-   "sessions": 22,
+   "claude_minutes": 2398,
+   "sessions": 24,
    "web_sessions": 1,
    "chores": {
     "terminal": 1,
     "cloud-infra": 2,
     "secrets-auth": 1,
-    "accounts-billing": 4,
+    "accounts-billing": 5,
     "dns-deploy": 1,
-    "manual-testing": 5,
+    "manual-testing": 6,
     "other": 3
    },
-   "chore_minutes": 82,
+   "chore_minutes": 90,
    "spend": {
-    "claude": 41.87,
+    "claude": 46.09,
     "jev": 0.0,
-    "cloud": 104.61,
+    "cloud": 120.44,
     "other": 0.0
    },
    "tokens": {
-    "claude-fable-5-2": {
-     "input": 51270,
-     "output": 34973090,
-     "cache_read": 4329994546,
-     "cache_write": 142627820
-    },
     "claude-opus-5-5": {
-     "input": 519026,
-     "output": 45026710,
-     "cache_read": 11993385001,
-     "cache_write": 179786141
+     "input": 520094,
+     "output": 45389958,
+     "cache_read": 12054168969,
+     "cache_write": 182430518
+    },
+    "claude-fable-5-2": {
+     "input": 51510,
+     "output": 35150668,
+     "cache_read": 4346907584,
+     "cache_write": 143598902
     },
     "claude-sonnet-5-5": {
      "input": 2210,
@@ -2868,10 +2868,10 @@
      "cache_write": 12731613
     },
     "claude-haiku-5-5": {
-     "input": 74,
-     "output": 68176,
-     "cache_read": 279901,
-     "cache_write": 479539
+     "input": 88,
+     "output": 75571,
+     "cache_read": 293751,
+     "cache_write": 535467
     }
    }
   }
