@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "models": [
   "claude-opus-5-5",
   "claude-fable-5-2",
@@ -2741,7 +2741,7 @@
    },
    "chore_minutes": 162,
    "spend": {
-    "claude": 121.06,
+    "claude": 123.32,
     "jev": 0.0,
     "cloud": 161.57,
     "other": 0.0
@@ -2795,7 +2795,7 @@
    },
    "chore_minutes": 151,
    "spend": {
-    "claude": 25.54,
+    "claude": 26.73,
     "jev": 0.0,
     "cloud": 160.56,
     "other": 0.0
@@ -2843,9 +2843,9 @@
    },
    "chore_minutes": 90,
    "spend": {
-    "claude": 46.09,
+    "claude": 48.24,
     "jev": 0.0,
-    "cloud": 120.44,
+    "cloud": 121.8,
     "other": 0.0
    },
    "tokens": {
@@ -2872,6 +2872,48 @@
      "output": 75571,
      "cache_read": 293751,
      "cache_write": 535467
+    }
+   }
+  },
+  {
+   "week": "2026-12-14",
+   "ai_added": 0,
+   "ai_deleted": 0,
+   "hand_added": 0,
+   "hand_deleted": 0,
+   "ai_commits": 0,
+   "hand_commits": 0,
+   "claude_minutes": 54,
+   "sessions": 4,
+   "web_sessions": 0,
+   "chores": {
+    "terminal": 0,
+    "cloud-infra": 0,
+    "secrets-auth": 0,
+    "accounts-billing": 0,
+    "dns-deploy": 0,
+    "manual-testing": 0,
+    "other": 0
+   },
+   "chore_minutes": 0,
+   "spend": {
+    "claude": 1.07,
+    "jev": 0.0,
+    "cloud": 14.88,
+    "other": 0.0
+   },
+   "tokens": {
+    "claude-opus-5-5": {
+     "input": 218,
+     "output": 55214,
+     "cache_read": 12119015,
+     "cache_write": 516926
+    },
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 4983,
+     "cache_read": 6852,
+     "cache_write": 34042
     }
    }
   }
