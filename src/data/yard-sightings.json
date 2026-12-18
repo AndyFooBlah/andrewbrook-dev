@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "first": "2026-09-25",
- "last": "2026-12-16",
+ "last": "2026-12-17",
  "visit_gap_min": 20,
  "species": [
   {
    "name": "cat",
-   "visits": 187,
-   "days": 70
+   "visits": 190,
+   "days": 71
   },
   {
    "name": "unidentified animal",
-   "visits": 79,
-   "days": 38
+   "visits": 83,
+   "days": 39
   },
   {
    "name": "raccoon",
-   "visits": 60,
-   "days": 38
+   "visits": 61,
+   "days": 39
   },
   {
    "name": "squirrel",
@@ -51,6 +51,14 @@
   }
  ],
  "days": [
+  {
+   "date": "2026-12-17",
+   "visits": {
+    "unidentified animal": 4,
+    "cat": 3,
+    "raccoon": 1
+   }
+  },
   {
    "date": "2026-12-16",
    "visits": {
