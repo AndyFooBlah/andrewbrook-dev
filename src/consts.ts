@@ -174,6 +174,15 @@ export const REPOS: Record<string, Project> = {
     lang: 'TypeScript',
     links: [{ label: 'play it', url: 'https://andyfooblah.github.io/watershed/' }],
   },
+  'family-lists': {
+    name: 'Family Lists',
+    url: 'https://github.com/AndyFooBlah/family-lists',
+    blurb:
+      'A shared shopping and to-do list for one household, built for getting a thought down before it slips away: one-press voice entry from an iPhone Shortcut, live sync across the family, and scoped keys so agents can read and add to the lists.',
+    theme: 'agents',
+    lang: 'TypeScript · JavaScript',
+    links: [{ label: 'self-host it', url: 'https://github.com/AndyFooBlah/family-lists/blob/main/docs/self-hosting.md' }],
+  },
   'spin-dress-up': {
     name: 'Spin-the-wheel dress-up',
     url: 'https://github.com/AndyFooBlah/spin-dress-up',
