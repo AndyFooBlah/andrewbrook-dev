@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "models": [
   "claude-opus-5-5",
   "claude-fable-5-2",
@@ -2741,7 +2741,7 @@
    },
    "chore_minutes": 162,
    "spend": {
-    "claude": 127.33,
+    "claude": 126.04,
     "jev": 0.0,
     "cloud": 161.57,
     "other": 0.0
@@ -2795,7 +2795,7 @@
    },
    "chore_minutes": 151,
    "spend": {
-    "claude": 28.85,
+    "claude": 28.17,
     "jev": 0.0,
     "cloud": 160.56,
     "other": 0.0
@@ -2843,7 +2843,7 @@
    },
    "chore_minutes": 90,
    "spend": {
-    "claude": 52.65,
+    "claude": 51.41,
     "jev": 0.0,
     "cloud": 121.8,
     "other": 0.0
@@ -2877,49 +2877,49 @@
   },
   {
    "week": "2026-12-14",
-   "ai_added": 25761,
-   "ai_deleted": 7484,
+   "ai_added": 28456,
+   "ai_deleted": 7796,
    "hand_added": 0,
    "hand_deleted": 0,
-   "ai_commits": 180,
+   "ai_commits": 228,
    "hand_commits": 0,
-   "claude_minutes": 771,
-   "sessions": 17,
+   "claude_minutes": 1263,
+   "sessions": 21,
    "web_sessions": 1,
    "chores": {
-    "terminal": 0,
-    "cloud-infra": 1,
-    "secrets-auth": 1,
+    "terminal": 6,
+    "cloud-infra": 11,
+    "secrets-auth": 5,
     "accounts-billing": 2,
     "dns-deploy": 0,
-    "manual-testing": 1,
+    "manual-testing": 4,
     "other": 1
    },
-   "chore_minutes": 72,
+   "chore_minutes": 328,
    "spend": {
-    "claude": 17.18,
+    "claude": 27.07,
     "jev": 0.0,
-    "cloud": 113.24,
+    "cloud": 137.26,
     "other": 0.0
    },
    "tokens": {
     "claude-opus-5-5": {
-     "input": 9622,
-     "output": 5051033,
-     "cache_read": 839133638,
-     "cache_write": 20274030
+     "input": 12912,
+     "output": 6425616,
+     "cache_read": 1118396037,
+     "cache_write": 27491077
     },
     "claude-fable-5-2": {
-     "input": 3302,
-     "output": 2333661,
-     "cache_read": 272335806,
-     "cache_write": 11088729
+     "input": 3550,
+     "output": 2475059,
+     "cache_read": 285822136,
+     "cache_write": 12550938
     },
     "claude-haiku-5-5": {
-     "input": 20,
-     "output": 14896,
-     "cache_read": 26020,
-     "cache_write": 141581
+     "input": 192,
+     "output": 123792,
+     "cache_read": 1581157,
+     "cache_write": 1716574
     },
     "claude-sonnet-5-5": {
      "input": 828,
