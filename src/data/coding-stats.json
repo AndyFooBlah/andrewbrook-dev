@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19",
+ "generated": "2026-12-20",
  "models": [
   "claude-opus-5-5",
   "claude-fable-5-2",
@@ -2531,7 +2531,7 @@
    },
    "chore_minutes": 262,
    "spend": {
-    "claude": 45.81,
+    "claude": 45.61,
     "jev": 0.0,
     "cloud": 207.0,
     "other": 0.0
@@ -2579,7 +2579,7 @@
    },
    "chore_minutes": 50,
    "spend": {
-    "claude": 28.11,
+    "claude": 27.99,
     "jev": 0.0,
     "cloud": 206.46,
     "other": 0.0
@@ -2601,11 +2601,11 @@
   },
   {
    "week": "2026-11-09",
-   "ai_added": 63900,
-   "ai_deleted": 7493,
+   "ai_added": 64216,
+   "ai_deleted": 7589,
    "hand_added": 0,
    "hand_deleted": 0,
-   "ai_commits": 105,
+   "ai_commits": 109,
    "hand_commits": 0,
    "claude_minutes": 1013,
    "sessions": 18,
@@ -2621,7 +2621,7 @@
    },
    "chore_minutes": 91,
    "spend": {
-    "claude": 28.88,
+    "claude": 28.76,
     "jev": 0.0,
     "cloud": 198.93,
     "other": 0.0
@@ -2675,7 +2675,7 @@
    },
    "chore_minutes": 373,
    "spend": {
-    "claude": 24.51,
+    "claude": 24.41,
     "jev": 0.0,
     "cloud": 187.29,
     "other": 0.0
@@ -2721,15 +2721,15 @@
   },
   {
    "week": "2026-11-23",
-   "ai_added": 101426,
-   "ai_deleted": 5797,
+   "ai_added": 101801,
+   "ai_deleted": 5931,
    "hand_added": 87750,
    "hand_deleted": 1832,
-   "ai_commits": 140,
+   "ai_commits": 146,
    "hand_commits": 84,
    "claude_minutes": 2489,
    "sessions": 27,
-   "web_sessions": 2,
+   "web_sessions": 3,
    "chores": {
     "terminal": 1,
     "cloud-infra": 2,
@@ -2741,7 +2741,7 @@
    },
    "chore_minutes": 162,
    "spend": {
-    "claude": 126.04,
+    "claude": 127.64,
     "jev": 0.0,
     "cloud": 161.57,
     "other": 0.0
@@ -2795,7 +2795,7 @@
    },
    "chore_minutes": 151,
    "spend": {
-    "claude": 28.17,
+    "claude": 28.39,
     "jev": 0.0,
     "cloud": 160.56,
     "other": 0.0
@@ -2843,7 +2843,7 @@
    },
    "chore_minutes": 90,
    "spend": {
-    "claude": 51.41,
+    "claude": 51.81,
     "jev": 0.0,
     "cloud": 121.8,
     "other": 0.0
@@ -2877,49 +2877,49 @@
   },
   {
    "week": "2026-12-14",
-   "ai_added": 28456,
-   "ai_deleted": 7796,
-   "hand_added": 0,
-   "hand_deleted": 0,
-   "ai_commits": 228,
-   "hand_commits": 0,
-   "claude_minutes": 1263,
-   "sessions": 21,
+   "ai_added": 56645,
+   "ai_deleted": 9196,
+   "hand_added": 7534,
+   "hand_deleted": 2,
+   "ai_commits": 313,
+   "hand_commits": 2,
+   "claude_minutes": 1489,
+   "sessions": 23,
    "web_sessions": 1,
    "chores": {
-    "terminal": 6,
+    "terminal": 8,
     "cloud-infra": 11,
-    "secrets-auth": 5,
-    "accounts-billing": 2,
+    "secrets-auth": 8,
+    "accounts-billing": 3,
     "dns-deploy": 0,
     "manual-testing": 4,
     "other": 1
    },
-   "chore_minutes": 328,
+   "chore_minutes": 365,
    "spend": {
-    "claude": 27.07,
+    "claude": 32.05,
     "jev": 0.0,
-    "cloud": 137.26,
+    "cloud": 158.98,
     "other": 0.0
    },
    "tokens": {
     "claude-opus-5-5": {
-     "input": 12912,
-     "output": 6425616,
-     "cache_read": 1118396037,
-     "cache_write": 27491077
+     "input": 15946,
+     "output": 7550003,
+     "cache_read": 1397349110,
+     "cache_write": 32034971
     },
     "claude-fable-5-2": {
-     "input": 3550,
-     "output": 2475059,
-     "cache_read": 285822136,
-     "cache_write": 12550938
+     "input": 4272,
+     "output": 3055266,
+     "cache_read": 449233468,
+     "cache_write": 16129606
     },
     "claude-haiku-5-5": {
-     "input": 192,
-     "output": 123792,
-     "cache_read": 1581157,
-     "cache_write": 1716574
+     "input": 412,
+     "output": 332595,
+     "cache_read": 3186152,
+     "cache_write": 4270102
     },
     "claude-sonnet-5-5": {
      "input": 828,
