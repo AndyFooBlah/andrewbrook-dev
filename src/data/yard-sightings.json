@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
  "first": "2026-09-25",
- "last": "2026-12-19",
+ "last": "2026-12-20",
  "visit_gap_min": 20,
  "species": [
   {
    "name": "cat",
-   "visits": 198,
-   "days": 73
+   "visits": 199,
+   "days": 74
   },
   {
    "name": "unidentified animal",
@@ -51,6 +51,12 @@
   }
  ],
  "days": [
+  {
+   "date": "2026-12-20",
+   "visits": {
+    "cat": 1
+   }
+  },
   {
    "date": "2026-12-19",
    "visits": {
