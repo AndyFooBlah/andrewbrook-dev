@@ -1,18 +1,18 @@
 {
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "first": "2026-09-25",
- "last": "2026-12-24",
+ "last": "2026-12-25",
  "visit_gap_min": 20,
  "species": [
   {
    "name": "cat",
-   "visits": 207,
-   "days": 76
+   "visits": 212,
+   "days": 77
   },
   {
    "name": "unidentified animal",
-   "visits": 93,
-   "days": 45
+   "visits": 95,
+   "days": 46
   },
   {
    "name": "raccoon",
@@ -51,6 +51,13 @@
   }
  ],
  "days": [
+  {
+   "date": "2026-12-25",
+   "visits": {
+    "cat": 5,
+    "unidentified animal": 2
+   }
+  },
   {
    "date": "2026-12-24",
    "visits": {
