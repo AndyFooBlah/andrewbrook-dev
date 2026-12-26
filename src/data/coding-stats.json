@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "models": [
   "claude-opus-5-5",
   "claude-fable-5-2",
@@ -2741,7 +2741,7 @@
    },
    "chore_minutes": 162,
    "spend": {
-    "claude": 115.18,
+    "claude": 115.23,
     "jev": 0.0,
     "cloud": 161.57,
     "other": 0.0
@@ -2795,7 +2795,7 @@
    },
    "chore_minutes": 151,
    "spend": {
-    "claude": 21.89,
+    "claude": 21.92,
     "jev": 0.0,
     "cloud": 160.56,
     "other": 0.0
@@ -2843,7 +2843,7 @@
    },
    "chore_minutes": 90,
    "spend": {
-    "claude": 39.95,
+    "claude": 40.0,
     "jev": 0.0,
     "cloud": 121.8,
     "other": 0.0
@@ -2897,7 +2897,7 @@
    },
    "chore_minutes": 365,
    "spend": {
-    "claude": 24.72,
+    "claude": 24.74,
     "jev": 0.0,
     "cloud": 160.28,
     "other": 0.0
@@ -2931,43 +2931,43 @@
   },
   {
    "week": "2026-12-21",
-   "ai_added": 46957,
-   "ai_deleted": 5344,
+   "ai_added": 47413,
+   "ai_deleted": 5412,
    "hand_added": 0,
    "hand_deleted": 0,
-   "ai_commits": 292,
+   "ai_commits": 313,
    "hand_commits": 0,
-   "claude_minutes": 3985,
-   "sessions": 26,
+   "claude_minutes": 4381,
+   "sessions": 30,
    "web_sessions": 0,
    "chores": {
-    "terminal": 13,
+    "terminal": 14,
     "cloud-infra": 22,
     "secrets-auth": 17,
     "accounts-billing": 9,
     "dns-deploy": 0,
-    "manual-testing": 45,
-    "other": 13
+    "manual-testing": 48,
+    "other": 14
    },
-   "chore_minutes": 857,
+   "chore_minutes": 937,
    "spend": {
-    "claude": 64.82,
+    "claude": 71.34,
     "jev": 0.0,
-    "cloud": 206.59,
+    "cloud": 228.02,
     "other": 0.0
    },
    "tokens": {
     "claude-opus-5-5": {
-     "input": 15002,
-     "output": 6237373,
-     "cache_read": 1409428762,
-     "cache_write": 31189224
+     "input": 15918,
+     "output": 6522968,
+     "cache_read": 1466427206,
+     "cache_write": 33743656
     },
     "claude-fable-5-2": {
-     "input": 30140,
-     "output": 23387313,
-     "cache_read": 3339316573,
-     "cache_write": 125703463
+     "input": 31656,
+     "output": 24229528,
+     "cache_read": 3464123428,
+     "cache_write": 129826594
     },
     "claude-opus-4-8": {
      "input": 868,
