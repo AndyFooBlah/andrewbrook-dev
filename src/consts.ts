@@ -192,6 +192,15 @@ export const REPOS: Record<string, Project> = {
     lang: 'HTML · JavaScript',
     links: [{ label: 'play it', url: 'https://spin-dress-up-game.web.app' }],
   },
+  'gingerbread-house': {
+    name: 'Gingerbread house in the snow',
+    url: 'https://github.com/AndyFooBlah/gingerbread-house',
+    blurb:
+      'A first-person walk around our family\'s gingerbread house, scaled up to life size in a snowy wood. Its walls and roof wear the real house\'s photos, with the icing and candy raised in 3D, and the front door opens onto a candlelit room.',
+    theme: 'simulation',
+    lang: 'HTML · JavaScript',
+    links: [{ label: 'play it', url: 'https://gingerbread-house-526b35.web.app' }],
+  },
   'wind-spirit': {
     name: 'Wind Spirit',
     url: 'https://github.com/AndyFooBlah/wind-spirit',
