@@ -42,7 +42,7 @@ Config keys (all optional except `repos`; defaults in `collect.py`):
 | `web_session_minutes` | estimated length of a claude.ai/code session (they leave no transcript). |
 | `ledger`, `spend` | paths of the two JSONL ledgers below. |
 | `auto_ledger` | chores found in transcripts by `detect_chores.py` (default `~/.config/coding-stats/chores-auto.jsonl`). |
-| `chore_detector` | `{"project": "...", "location": "global", "model": "gemini-3.5-flash-lite"}`: the Vertex AI project and model `detect_chores.py` classifies with. |
+| `chore_detector` | `{"project": "...", "location": "global", "model": "gemini-helium"}`: the Vertex AI project and model `detect_chores.py` classifies with. |
 | `subscriptions` | flat-rate plans, charged automatically each billing cycle: `[{"category": "claude", "amount": 200, "since": "2026-01-26", "until": null, "note": "Claude Max 20x"}]`. Charges land on the day-of-month of `since`. |
 | `jev_proxy_logs` | `{"project": "...", "service": "..."}`: the Cloud Run service whose request log carries `jsonPayload.provider="typesafe"` and `costUsd`; daily Jev (TypeSafe) cost is read from it and persisted in `spend_auto`, since logs expire after 30 days. |
 | `spend_auto` | ledger the collectors above write (default `~/.config/coding-stats/spend-auto.jsonl`); never edit by hand. |

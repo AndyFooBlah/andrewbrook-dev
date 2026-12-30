@@ -26,7 +26,7 @@ Usage:
   detect_chores.py [--config ~/.config/coding-stats/config.json] [--limit N] [--dry-run]
 
 Config keys (see README.md): transcripts, since, auto_ledger, chore_detector
-  {"project": "...", "location": "global", "model": "gemini-3.5-flash-lite"}.
+  {"project": "...", "location": "global", "model": "gemini-helium"}.
 Needs `gcloud auth application-default login` once, and Vertex AI enabled
 on the project.
 """
@@ -199,8 +199,9 @@ def classify(batch: list[dict], det: dict, token: str) -> list[dict] | None:
            f"/publishers/google/models/{det['model']}:generateContent")
     body = {
         "contents": [{"role": "user", "parts": [{"text": "".join(parts)}]}],
+        # gemini-helium thinks at HIGH by default; LOW is plenty for labelling requests.
         "generationConfig": {"temperature": 0, "responseMimeType": "application/json",
-                             "responseSchema": SCHEMA},
+                             "responseSchema": SCHEMA, "thinkingConfig": {"thinkingLevel": "LOW"}},
     }
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                  headers={"Authorization": f"Bearer {token}",
@@ -246,7 +247,7 @@ def main() -> int:
     det = cfg.get("chore_detector")
     if not det or not det.get("project"):
         sys.exit("config: chore_detector.project is required")
-    det.setdefault("model", "gemini-3.5-flash-lite")
+    det.setdefault("model", "gemini-helium")
     ledger = expand(cfg.get("auto_ledger", "~/.config/coding-stats/chores-auto.jsonl"))
     since = cfg.get("since", "2025-01-01")
 
