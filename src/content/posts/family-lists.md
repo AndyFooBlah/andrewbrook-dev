@@ -7,6 +7,7 @@ description: >-
   software can now be made for one household, and nobody has to settle for the
   same app as everyone else.
 date: 2026-12-18
+updated: 2026-12-30
 repos:
   - family-lists
 draft: false
@@ -69,8 +70,8 @@ checked it off, so "who asked for this?" has an answer.
 Joining takes one tap on an invite link. Nobody chooses a password, and nobody
 is asked to sign in again on that phone. I set out with a simple requirement
 for security: lists should be private, but logging in should be rare, because
-ease of use is the whole point. Invite links that work once per device, with a
-cap on devices, were the compromise.
+ease of use is the whole point. Invite links that expire after 24 hours and work
+only a few times were the compromise.
 
 ## 3. Say it the way I would say it to a person
 
@@ -80,13 +81,13 @@ think are kids size 2 now but need to check first." That should become three
 shopping items and a to-do to check the shoe size, without my telling the app
 which is which.
 
-That is what it does. A small, inexpensive AI model (Gemini Flash-Lite) reads
-the words, or the recording, and sorts them into items. "Pick up the blazer
+That is what it does. A small, inexpensive AI model (Gemini Helium) reads the
+words, or the recording, and sorts them into items. "Pick up the blazer
 from the cleaners on Wednesday" becomes a to-do dated for the right
 Wednesday, linked to the dry cleaner we usually use. The server, not the
 model, works out which cleaner that is, and the model is given a calendar
-rather than being trusted to count days. Each capture costs about a tenth of
-a cent.
+rather than being trusted to count days. Each capture costs about half a
+cent.
 
 ## 4. A deliberately plain interface
 
@@ -129,8 +130,8 @@ than a year of most paid list apps.
 ## What it costs to run, and how to run your own
 
 Each household runs its own copy in its own Google Cloud project, on Firebase.
-At our level of use it costs well under a dollar a month, and almost all of
-that is the voice model. The repository includes a setup script, a
+At ten captures a day it costs about $1.50 a month, and almost all of that is
+the voice model. The repository includes a setup script, a
 [self-hosting guide](https://github.com/AndyFooBlah/family-lists/blob/main/docs/self-hosting.md)
 with a cost breakdown, and documentation for the
 [agent API](https://github.com/AndyFooBlah/family-lists/blob/main/docs/api.md)
