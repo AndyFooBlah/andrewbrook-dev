@@ -124,8 +124,7 @@ it Claude Opus 5.5. Some 96% of those tokens were cheap re-reads of context
 that had already been processed, and Claude wrote about 430,000 tokens of
 output. At Anthropic's published API prices that comes to roughly $42. I did
 not pay that: I use a flat-rate Claude subscription, so the real cost was a
-small share of a monthly fee I was already paying. Either way, it is less
-than a year of most paid list apps.
+small share of a monthly fee I was already paying.
 
 ## What it costs to run, and how to run your own
 
