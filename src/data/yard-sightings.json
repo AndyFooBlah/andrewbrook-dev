@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "first": "2026-09-25",
- "last": "2026-12-28",
+ "last": "2026-12-29",
  "visit_gap_min": 20,
  "species": [
   {
@@ -11,8 +11,8 @@
   },
   {
    "name": "unidentified animal",
-   "visits": 97,
-   "days": 48
+   "visits": 98,
+   "days": 49
   },
   {
    "name": "raccoon",
@@ -41,8 +41,8 @@
   },
   {
    "name": "bird",
-   "visits": 7,
-   "days": 7
+   "visits": 9,
+   "days": 8
   },
   {
    "name": "skunk",
@@ -51,6 +51,13 @@
   }
  ],
  "days": [
+  {
+   "date": "2026-12-29",
+   "visits": {
+    "bird": 2,
+    "unidentified animal": 1
+   }
+  },
   {
    "date": "2026-12-28",
    "visits": {
