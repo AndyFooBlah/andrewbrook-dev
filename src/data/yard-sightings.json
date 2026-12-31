@@ -1,28 +1,38 @@
 {
- "generated": "2026-12-30",
+ "generated": "2026-12-31",
  "first": "2026-09-25",
- "last": "2026-12-29",
+ "last": "2026-12-30",
  "visit_gap_min": 20,
  "species": [
   {
    "name": "cat",
-   "visits": 212,
-   "days": 77
-  },
-  {
-   "name": "unidentified animal",
-   "visits": 98,
-   "days": 49
-  },
-  {
-   "name": "raccoon",
-   "visits": 61,
-   "days": 39
+   "visits": 238,
+   "days": 83
   },
   {
    "name": "squirrel",
-   "visits": 47,
-   "days": 38
+   "visits": 85,
+   "days": 53
+  },
+  {
+   "name": "raccoon",
+   "visits": 73,
+   "days": 44
+  },
+  {
+   "name": "bird",
+   "visits": 57,
+   "days": 37
+  },
+  {
+   "name": "dog",
+   "visits": 51,
+   "days": 39
+  },
+  {
+   "name": "opossum",
+   "visits": 17,
+   "days": 14
   },
   {
    "name": "rat or mouse",
@@ -30,19 +40,14 @@
    "days": 10
   },
   {
-   "name": "dog",
-   "visits": 15,
-   "days": 14
+   "name": "unidentified animal",
+   "visits": 5,
+   "days": 5
   },
   {
-   "name": "opossum",
-   "visits": 12,
-   "days": 12
-  },
-  {
-   "name": "bird",
-   "visits": 9,
-   "days": 8
+   "name": "deer",
+   "visits": 1,
+   "days": 1
   },
   {
    "name": "skunk",
@@ -52,43 +57,59 @@
  ],
  "days": [
   {
+   "date": "2026-12-30",
+   "visits": {
+    "squirrel": 2,
+    "cat": 1,
+    "bird": 1
+   }
+  },
+  {
    "date": "2026-12-29",
    "visits": {
-    "bird": 2,
-    "unidentified animal": 1
+    "bird": 2
    }
   },
   {
    "date": "2026-12-28",
    "visits": {
-    "unidentified animal": 1
+    "bird": 1,
+    "cat": 1
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "visits": {
+    "dog": 1
    }
   },
   {
    "date": "2026-12-26",
    "visits": {
-    "unidentified animal": 1
+    "raccoon": 1,
+    "squirrel": 1
    }
   },
   {
    "date": "2026-12-25",
    "visits": {
     "cat": 5,
-    "unidentified animal": 2
+    "opossum": 1
    }
   },
   {
    "date": "2026-12-24",
    "visits": {
-    "unidentified animal": 1
+    "dog": 2,
+    "raccoon": 1
    }
   },
   {
    "date": "2026-12-23",
    "visits": {
-    "cat": 7,
-    "unidentified animal": 3,
-    "dog": 1
+    "cat": 8,
+    "dog": 2,
+    "bird": 1
    }
   },
   {
@@ -101,20 +122,22 @@
   {
    "date": "2026-12-21",
    "visits": {
-    "unidentified animal": 2
+    "cat": 2,
+    "dog": 1
    }
   },
   {
    "date": "2026-12-20",
    "visits": {
-    "cat": 1
+    "squirrel": 2,
+    "cat": 1,
+    "bird": 1
    }
   },
   {
    "date": "2026-12-19",
    "visits": {
-    "cat": 2,
-    "unidentified animal": 2,
+    "cat": 3,
     "dog": 1
    }
   },
@@ -122,24 +145,24 @@
    "date": "2026-12-18",
    "visits": {
     "cat": 6,
-    "unidentified animal": 1
+    "dog": 1
    }
   },
   {
    "date": "2026-12-17",
    "visits": {
-    "unidentified animal": 4,
     "cat": 3,
+    "unidentified animal": 1,
     "raccoon": 1
    }
   },
   {
    "date": "2026-12-16",
    "visits": {
-    "unidentified animal": 6,
-    "cat": 4,
+    "cat": 5,
+    "opossum": 2,
     "rat or mouse": 2,
-    "opossum": 1,
+    "unidentified animal": 1,
     "squirrel": 1
    }
   },
@@ -147,27 +170,25 @@
    "date": "2026-12-15",
    "visits": {
     "cat": 7,
-    "unidentified animal": 5,
     "rat or mouse": 2,
-    "raccoon": 1,
-    "squirrel": 1
+    "raccoon": 2,
+    "squirrel": 2
    }
   },
   {
    "date": "2026-12-14",
    "visits": {
-    "cat": 6,
-    "unidentified animal": 5,
+    "cat": 8,
     "rat or mouse": 2,
-    "squirrel": 1,
-    "raccoon": 1
+    "dog": 2,
+    "raccoon": 2,
+    "squirrel": 1
    }
   },
   {
    "date": "2026-12-13",
    "visits": {
-    "cat": 3,
-    "unidentified animal": 2,
+    "cat": 5,
     "squirrel": 1,
     "dog": 1
    }
@@ -175,35 +196,35 @@
   {
    "date": "2026-12-12",
    "visits": {
-    "cat": 4,
+    "cat": 5,
     "rat or mouse": 3,
-    "unidentified animal": 2
+    "dog": 1
    }
   },
   {
    "date": "2026-12-11",
    "visits": {
     "cat": 6,
-    "unidentified animal": 4,
-    "rat or mouse": 1
+    "rat or mouse": 1,
+    "unidentified animal": 1
    }
   },
   {
    "date": "2026-12-10",
    "visits": {
     "cat": 6,
-    "unidentified animal": 3,
     "rat or mouse": 2,
-    "raccoon": 1,
-    "opossum": 1,
-    "dog": 1
+    "raccoon": 2,
+    "dog": 2,
+    "opossum": 1
    }
   },
   {
    "date": "2026-12-09",
    "visits": {
-    "cat": 5,
-    "unidentified animal": 5,
+    "cat": 6,
+    "bird": 2,
+    "squirrel": 1,
     "dog": 1
    }
   },
@@ -211,8 +232,7 @@
    "date": "2026-12-08",
    "visits": {
     "cat": 2,
-    "raccoon": 1,
-    "unidentified animal": 1
+    "raccoon": 1
    }
   },
   {
@@ -225,30 +245,30 @@
   {
    "date": "2026-12-06",
    "visits": {
-    "unidentified animal": 3,
-    "cat": 1
+    "cat": 2,
+    "bird": 2
    }
   },
   {
    "date": "2026-12-05",
    "visits": {
-    "cat": 4,
-    "unidentified animal": 2,
+    "cat": 6,
+    "bird": 2,
+    "raccoon": 2,
     "rat or mouse": 1,
-    "raccoon": 1
+    "dog": 1
    }
   },
   {
    "date": "2026-12-04",
    "visits": {
-    "cat": 3,
-    "unidentified animal": 1
+    "cat": 3
    }
   },
   {
    "date": "2026-12-03",
    "visits": {
-    "unidentified animal": 1,
+    "bird": 1,
     "cat": 1,
     "rat or mouse": 1
    }
@@ -256,9 +276,9 @@
   {
    "date": "2026-12-02",
    "visits": {
-    "unidentified animal": 6,
     "cat": 5,
     "rat or mouse": 1,
+    "squirrel": 1,
     "dog": 1
    }
   },
@@ -272,22 +292,31 @@
   {
    "date": "2026-11-30",
    "visits": {
+    "opossum": 2,
     "raccoon": 2,
     "cat": 2,
-    "opossum": 1
+    "squirrel": 1
+   }
+  },
+  {
+   "date": "2026-11-29",
+   "visits": {
+    "bird": 1,
+    "squirrel": 1
    }
   },
   {
    "date": "2026-11-28",
    "visits": {
+    "cat": 2,
     "raccoon": 1,
-    "squirrel": 1,
-    "cat": 1
+    "squirrel": 1
    }
   },
   {
    "date": "2026-11-27",
    "visits": {
+    "dog": 1,
     "raccoon": 1
    }
   },
@@ -295,107 +324,126 @@
    "date": "2026-11-26",
    "visits": {
     "cat": 2,
-    "unidentified animal": 1,
     "squirrel": 1
    }
   },
   {
    "date": "2026-11-25",
    "visits": {
-    "opossum": 1
+    "opossum": 2,
+    "cat": 1
    }
   },
   {
    "date": "2026-11-24",
    "visits": {
-    "cat": 1
+    "cat": 1,
+    "bird": 1
    }
   },
   {
    "date": "2026-11-23",
    "visits": {
-    "cat": 2,
-    "squirrel": 1
+    "cat": 3,
+    "squirrel": 2
    }
   },
   {
    "date": "2026-11-22",
    "visits": {
+    "squirrel": 3,
     "cat": 2,
-    "squirrel": 1
+    "bird": 1
    }
   },
   {
    "date": "2026-11-21",
    "visits": {
-    "unidentified animal": 1
+    "cat": 1
    }
   },
   {
    "date": "2026-11-20",
    "visits": {
-    "cat": 1
+    "cat": 1,
+    "squirrel": 1
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "visits": {
+    "squirrel": 1
+   }
+  },
+  {
+   "date": "2026-11-18",
+   "visits": {
+    "bird": 2
    }
   },
   {
    "date": "2026-11-17",
    "visits": {
     "raccoon": 1,
+    "squirrel": 1,
     "cat": 1
    }
   },
   {
    "date": "2026-11-16",
    "visits": {
+    "bird": 3,
     "raccoon": 2,
     "squirrel": 2,
-    "unidentified animal": 2,
     "cat": 2
    }
   },
   {
    "date": "2026-11-15",
    "visits": {
-    "bird": 1,
+    "bird": 3,
     "cat": 1,
+    "dog": 1,
     "squirrel": 1
    }
   },
   {
    "date": "2026-11-14",
    "visits": {
-    "cat": 1
+    "cat": 2,
+    "dog": 1
    }
   },
   {
    "date": "2026-11-13",
    "visits": {
     "raccoon": 1,
-    "bird": 1
+    "bird": 1,
+    "squirrel": 1
    }
   },
   {
    "date": "2026-11-12",
    "visits": {
-    "unidentified animal": 2,
+    "cat": 3,
     "dog": 1,
-    "raccoon": 1,
-    "cat": 1
+    "raccoon": 1
    }
   },
   {
    "date": "2026-11-11",
    "visits": {
     "squirrel": 2,
-    "unidentified animal": 1
+    "dog": 1,
+    "bird": 1,
+    "cat": 1
    }
   },
   {
    "date": "2026-11-10",
    "visits": {
+    "squirrel": 2,
     "raccoon": 2,
-    "squirrel": 1,
-    "unidentified animal": 1,
     "cat": 1
    }
   },
@@ -403,6 +451,7 @@
    "date": "2026-11-09",
    "visits": {
     "cat": 2,
+    "dog": 1,
     "squirrel": 1,
     "skunk": 1,
     "raccoon": 1
@@ -412,99 +461,106 @@
    "date": "2026-11-08",
    "visits": {
     "cat": 4,
+    "dog": 3,
+    "squirrel": 2,
     "raccoon": 1
    }
   },
   {
    "date": "2026-11-07",
    "visits": {
-    "cat": 6,
-    "dog": 2,
+    "cat": 7,
+    "dog": 3,
+    "squirrel": 1,
     "unidentified animal": 1
    }
   },
   {
    "date": "2026-11-06",
    "visits": {
-    "cat": 6,
-    "bird": 1,
-    "unidentified animal": 1
+    "cat": 5,
+    "bird": 1
    }
   },
   {
    "date": "2026-11-05",
    "visits": {
-    "unidentified animal": 2,
-    "squirrel": 2,
-    "cat": 2,
+    "bird": 3,
+    "squirrel": 3,
+    "cat": 1,
     "dog": 1
    }
   },
   {
    "date": "2026-11-04",
    "visits": {
-    "cat": 2,
+    "cat": 3,
+    "squirrel": 2,
     "raccoon": 1,
-    "squirrel": 1,
-    "unidentified animal": 1
+    "bird": 1,
+    "dog": 1
    }
   },
   {
    "date": "2026-11-03",
    "visits": {
-    "raccoon": 1,
-    "unidentified animal": 1,
+    "raccoon": 2,
+    "deer": 1,
     "cat": 1
    }
   },
   {
    "date": "2026-11-02",
    "visits": {
-    "cat": 2,
+    "cat": 3,
+    "bird": 2,
     "opossum": 1,
-    "unidentified animal": 1,
+    "squirrel": 1,
     "raccoon": 1
    }
   },
   {
    "date": "2026-11-01",
    "visits": {
+    "squirrel": 3,
     "cat": 3,
-    "squirrel": 1
+    "raccoon": 1,
+    "bird": 1,
+    "dog": 1
    }
   },
   {
    "date": "2026-10-31",
    "visits": {
     "raccoon": 3,
-    "bird": 1,
-    "cat": 1,
-    "unidentified animal": 1,
-    "squirrel": 1
+    "bird": 2,
+    "cat": 2,
+    "opossum": 1,
+    "squirrel": 1,
+    "dog": 1
    }
   },
   {
    "date": "2026-10-30",
    "visits": {
+    "raccoon": 2,
     "cat": 2,
-    "raccoon": 1,
-    "squirrel": 1
+    "squirrel": 2
    }
   },
   {
    "date": "2026-10-29",
    "visits": {
     "cat": 3,
-    "raccoon": 2,
-    "unidentified animal": 2
+    "raccoon": 2
    }
   },
   {
    "date": "2026-10-28",
    "visits": {
+    "squirrel": 3,
     "raccoon": 2,
-    "squirrel": 1,
-    "unidentified animal": 1
+    "bird": 2
    }
   },
   {
@@ -519,7 +575,7 @@
    "date": "2026-10-26",
    "visits": {
     "raccoon": 3,
-    "squirrel": 1,
+    "squirrel": 3,
     "bird": 1
    }
   },
@@ -527,8 +583,8 @@
    "date": "2026-10-25",
    "visits": {
     "squirrel": 3,
-    "unidentified animal": 2,
-    "cat": 2
+    "cat": 2,
+    "bird": 1
    }
   },
   {
@@ -536,7 +592,9 @@
    "visits": {
     "raccoon": 2,
     "squirrel": 2,
-    "cat": 1
+    "bird": 1,
+    "cat": 1,
+    "dog": 1
    }
   },
   {
@@ -548,30 +606,32 @@
   {
    "date": "2026-10-22",
    "visits": {
-    "squirrel": 1
+    "squirrel": 2,
+    "bird": 1
    }
   },
   {
    "date": "2026-10-21",
    "visits": {
+    "cat": 2,
     "raccoon": 1,
-    "cat": 1
+    "dog": 1
    }
   },
   {
    "date": "2026-10-20",
    "visits": {
-    "cat": 1
+    "cat": 1,
+    "raccoon": 1
    }
   },
   {
    "date": "2026-10-19",
    "visits": {
     "cat": 3,
+    "dog": 2,
     "raccoon": 1,
     "opossum": 1,
-    "dog": 1,
-    "unidentified animal": 1,
     "squirrel": 1
    }
   },
@@ -579,13 +639,15 @@
    "date": "2026-10-18",
    "visits": {
     "cat": 4,
-    "squirrel": 1,
-    "dog": 1
+    "squirrel": 2,
+    "dog": 2,
+    "bird": 1
    }
   },
   {
    "date": "2026-10-17",
    "visits": {
+    "bird": 2,
     "cat": 2,
     "squirrel": 1
    }
@@ -593,9 +655,9 @@
   {
    "date": "2026-10-16",
    "visits": {
+    "squirrel": 3,
     "cat": 3,
-    "unidentified animal": 3,
-    "squirrel": 2,
+    "bird": 1,
     "raccoon": 1
    }
   },
@@ -604,6 +666,7 @@
    "visits": {
     "squirrel": 3,
     "raccoon": 1,
+    "bird": 1,
     "cat": 1
    }
   },
@@ -611,14 +674,22 @@
    "date": "2026-10-14",
    "visits": {
     "cat": 2,
-    "dog": 1,
-    "squirrel": 1
+    "squirrel": 2,
+    "dog": 1
    }
   },
   {
    "date": "2026-10-13",
    "visits": {
-    "unidentified animal": 2,
+    "raccoon": 3,
+    "bird": 3,
+    "squirrel": 2,
+    "cat": 1
+   }
+  },
+  {
+   "date": "2026-10-12",
+   "visits": {
     "raccoon": 2,
     "cat": 1,
     "squirrel": 1,
@@ -626,44 +697,38 @@
    }
   },
   {
-   "date": "2026-10-12",
-   "visits": {
-    "raccoon": 2,
-    "cat": 2,
-    "unidentified animal": 1,
-    "squirrel": 1,
-    "bird": 1
-   }
-  },
-  {
    "date": "2026-10-11",
    "visits": {
-    "raccoon": 1,
+    "bird": 3,
     "opossum": 1,
+    "raccoon": 1,
+    "dog": 1,
     "cat": 1
    }
   },
   {
    "date": "2026-10-10",
    "visits": {
+    "bird": 2,
+    "opossum": 1,
+    "raccoon": 1,
+    "cat": 1,
+    "squirrel": 1,
+    "dog": 1
+   }
+  },
+  {
+   "date": "2026-10-09",
+   "visits": {
     "opossum": 1,
     "raccoon": 1,
     "cat": 1
    }
   },
   {
-   "date": "2026-10-09",
-   "visits": {
-    "cat": 2,
-    "opossum": 1,
-    "raccoon": 1
-   }
-  },
-  {
    "date": "2026-10-08",
    "visits": {
-    "cat": 4,
-    "unidentified animal": 1
+    "cat": 4
    }
   },
   {
@@ -691,15 +756,16 @@
    "date": "2026-10-04",
    "visits": {
     "cat": 5,
-    "raccoon": 2
+    "raccoon": 2,
+    "dog": 1
    }
   },
   {
    "date": "2026-10-03",
    "visits": {
-    "unidentified animal": 2,
-    "cat": 1,
-    "squirrel": 1
+    "squirrel": 2,
+    "dog": 1,
+    "cat": 1
    }
   },
   {
@@ -713,22 +779,22 @@
    "date": "2026-10-01",
    "visits": {
     "cat": 3,
-    "unidentified animal": 1
+    "raccoon": 1
    }
   },
   {
    "date": "2026-09-30",
    "visits": {
-    "opossum": 1,
-    "unidentified animal": 1
+    "opossum": 1
    }
   },
   {
    "date": "2026-09-29",
    "visits": {
-    "cat": 5,
+    "cat": 6,
+    "dog": 2,
     "squirrel": 1,
-    "dog": 1
+    "bird": 1
    }
   },
   {
@@ -736,6 +802,7 @@
    "visits": {
     "raccoon": 4,
     "cat": 4,
+    "dog": 1,
     "squirrel": 1
    }
   },
@@ -743,6 +810,7 @@
    "date": "2026-09-27",
    "visits": {
     "cat": 2,
+    "dog": 2,
     "opossum": 1
    }
   },
@@ -750,7 +818,8 @@
    "date": "2026-09-26",
    "visits": {
     "cat": 3,
-    "raccoon": 1
+    "raccoon": 1,
+    "dog": 1
    }
   },
   {
