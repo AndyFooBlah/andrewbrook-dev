@@ -139,6 +139,20 @@ export const REPOS: Record<string, Project> = {
     theme: 'agents',
     lang: 'TypeScript',
   },
+  'slopcodebench-revisited': {
+    name: 'SlopCodeBench, revisited',
+    url: 'https://github.com/AndyFooBlah/slopcodebench-revisited',
+    blurb:
+      'A rerun of SlopCodeBench, which measures how well AI coding agents maintain their own code, on eight current models, with tests of better prompts and teams of agents. Includes the full report and every score.',
+    theme: 'evaluation',
+    lang: 'Python',
+    links: [
+      {
+        label: 'report',
+        url: 'https://github.com/AndyFooBlah/slopcodebench-revisited/blob/main/results/report/slopcodebench-report.pdf',
+      },
+    ],
+  },
   'agent-time-bench': {
     name: 'agent-time-bench',
     url: 'https://github.com/AndyFooBlah/agent-time-bench',
