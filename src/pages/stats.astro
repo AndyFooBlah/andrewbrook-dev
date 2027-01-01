@@ -157,7 +157,7 @@ const updated = new Date(stats.generated + 'T00:00:00Z').toLocaleDateString('en-
   <ul>
     <li>
       <b>AI vs hand.</b> Every commit a coding agent makes carries a <code>Co-Authored-By</code> trailer
-      or an <i>Assisted by Claude</i> line. Lines added and deleted in those commits count as AI-written;
+      or a line crediting the agent, such as <i>Assisted by Claude</i>. Lines added and deleted in those commits count as AI-written;
       all other commits count as by hand. That cuts both ways: a hand edit folded into an agent's commit
       is invisible, and an agent commit that lost its attribution counts as by hand. Before September 2026
       I made no hand commits at all, so everything before then counts as AI-written. Lockfiles, vendored

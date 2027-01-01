@@ -66,7 +66,8 @@ DEFAULTS = {
     "ai_trailer_pattern": r"claude|anthropic",
     # Matched (multiline, case-insensitive) against the whole commit message
     # for agents that leave a body line instead of a trailer.
-    "ai_body_pattern": r"^\s*(assisted by|generated with|🤖 generated with)\b.*\b(claude|gemini|codex|copilot)\b",
+    "ai_body_pattern": (r"^\s*((assisted by|generated with|🤖 generated with)\b.*"
+                        r"|(code|prose|code and prose|written) by )\b(claude|gemini|codex|copilot)\b"),
     "transcripts": ["~/.claude/projects"],
     "gemini_transcripts": ["~/.gemini/tmp"],          # Gemini CLI **/chats/*.jsonl
     "antigravity_history": "~/.gemini/antigravity-cli/history.jsonl",

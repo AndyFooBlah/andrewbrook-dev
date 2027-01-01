@@ -36,7 +36,7 @@ Config keys (all optional except `repos`; defaults in `collect.py`):
 | `exclude_repos` | glob patterns of checkouts to skip (e.g. `*/private-notes`). Second clones of the same remote are skipped automatically; the newest checkout wins. |
 | `all_branches` | count every branch, not just `HEAD` (default false). |
 | `ai_trailer_pattern` | regex matched against `Co-Authored-By` trailers and author emails; a match means AI-written. |
-| `ai_body_pattern` | regex matched against the whole commit message (multiline) for agents that leave a body line instead of a trailer, e.g. `Assisted by Claude.` |
+| `ai_body_pattern` | regex matched against the whole commit message (multiline) for agents that leave a body line instead of a trailer, e.g. `Assisted by Claude.` or `Code and prose by Claude …` |
 | `transcripts` | dirs to scan for Claude Code `*.jsonl` transcripts (default `~/.claude/projects`). |
 | `idle_gap_minutes` | a gap between messages longer than this is not counted as active time. |
 | `web_session_minutes` | estimated length of a claude.ai/code session (they leave no transcript). |
