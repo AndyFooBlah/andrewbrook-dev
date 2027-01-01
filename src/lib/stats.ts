@@ -25,7 +25,8 @@ export function recentWeeks(n: number): Week[] {
   return raw.weeks.slice(-n);
 }
 
-export function lines(w: Week, who: 'ai' | 'hand'): number {
+/** Lines added plus deleted. Data files are their own kind: neither AI nor hand. */
+export function lines(w: Week, who: 'ai' | 'hand' | 'data'): number {
   return w[`${who}_added`] + w[`${who}_deleted`];
 }
 
@@ -95,11 +96,13 @@ export function totals(weeks: Week[]) {
   const sum = (f: (w: Week) => number) => weeks.reduce((a, w) => a + f(w), 0);
   const ai = sum((w) => lines(w, 'ai'));
   const hand = sum((w) => lines(w, 'hand'));
+  const data = sum((w) => lines(w, 'data'));
   const byChore: Record<string, number> = {};
   for (const c of raw.chore_categories) byChore[c] = sum((w) => w.chores[c as keyof Week['chores']]);
   return {
     ai,
     hand,
+    data,
     aiShare: ai + hand ? ai / (ai + hand) : 0,
     aiCommits: sum((w) => w.ai_commits),
     handCommits: sum((w) => w.hand_commits),

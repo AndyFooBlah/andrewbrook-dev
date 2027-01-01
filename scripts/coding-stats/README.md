@@ -31,6 +31,8 @@ Config keys (all optional except `repos`; defaults in `collect.py`):
 | `since` | first date to count (ISO). |
 | `authors` | author emails to count; empty = every author. |
 | `exclude` | glob patterns of paths to ignore, added to the built-in list (lockfiles, images, `dist/**`, `vendor/**`, …). Use it for generated or vendored data that is not really code. |
+| `data` | glob patterns of files that hold data, not code, added to the built-in list (JSON, CSV, JSONL, logs, seed and fixture SQL, fixtures, eval scenarios, …). `*` also matches `/`. Their lines go in the Data category whoever committed them. |
+| `not_data` | glob patterns that stay code although `data` matches them, added to the built-in list (`package.json`, `tsconfig*.json`, `firebase.json`, …). |
 | `ai_repos` | glob patterns of checkouts where every commit counts as AI-written, for repos only ever worked on through agents that left no attribution. |
 | `unattributed_ai_until` | ISO date. Commits before it with no attribution still count as AI-written (for history from before you started leaving trailers on every hand commit); from that date on they count as by hand. |
 | `exclude_repos` | glob patterns of checkouts to skip (e.g. `*/private-notes`). Second clones of the same remote are skipped automatically; the newest checkout wins. |
@@ -172,6 +174,9 @@ Precision is not the point; the page says so.
   else is **by hand**, including agent commits that carry no attribution at
   all, so "by hand" is generous. Squash merges must keep trailers or those commits
   count as hand-written.
+- **Data**: lines in files matching `data` but not `not_data` are neither AI nor
+  by hand; they are counted on their own and left out of the AI share.
+  Commits are still counted by who made them.
 - **Hours**: timestamps of user and assistant messages from every local
   transcript are merged (so parallel sessions are not double counted) and
   each gap contributes `min(gap, idle_gap_minutes)`.

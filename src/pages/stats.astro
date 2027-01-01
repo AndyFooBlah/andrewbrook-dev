@@ -31,7 +31,7 @@ const updated = new Date(stats.generated + 'T00:00:00Z').toLocaleDateString('en-
 
   <StatTiles
     tiles={[
-      { label: 'of lines changed were AI-written', value: pct(t.aiShare), note: `${compact(t.ai)} AI · ${compact(t.hand)} by hand` },
+      { label: 'of code lines were AI-written', value: pct(t.aiShare), note: `${compact(t.ai)} AI · ${compact(t.hand)} by hand, plus ${compact(t.data)} of data` },
       { label: 'hours working with Claude', value: compact(t.hours), note: `${t.sessions.toLocaleString('en-US')} sessions` },
       { label: 'tokens Claude wrote', value: compact(t.outputTokens), note: `${compact(t.cacheReadTokens)} read from cache` },
       { label: 'spent, all in', value: usd(t.spend), note: 'Claude, Jev and Google Cloud' },
@@ -48,6 +48,7 @@ const updated = new Date(stats.generated + 'T00:00:00Z').toLocaleDateString('en-
     series={[
       { name: 'AI-written', color: '--series-1', value: (w) => lines(w, 'ai') },
       { name: 'By hand', color: '--series-2', value: (w) => lines(w, 'hand') },
+      { name: 'Data', color: '--series-4', value: (w) => lines(w, 'data') },
     ]}
   />
 
@@ -129,7 +130,7 @@ const updated = new Date(stats.generated + 'T00:00:00Z').toLocaleDateString('en-
       <table>
         <thead>
           <tr>
-            <th>Week</th><th>AI lines</th><th>Hand lines</th><th>AI commits</th><th>Hand commits</th>
+            <th>Week</th><th>AI lines</th><th>Hand lines</th><th>Data lines</th><th>AI commits</th><th>Hand commits</th>
             <th>Claude hours</th><th>Sessions</th><th>Tokens out</th><th>Spend</th><th>Chores</th>
           </tr>
         </thead>
@@ -139,6 +140,7 @@ const updated = new Date(stats.generated + 'T00:00:00Z').toLocaleDateString('en-
               <td>{weekRange(w)}</td>
               <td>{lines(w, 'ai').toLocaleString('en-US')}</td>
               <td>{lines(w, 'hand').toLocaleString('en-US')}</td>
+              <td>{lines(w, 'data').toLocaleString('en-US')}</td>
               <td>{w.ai_commits}</td>
               <td>{w.hand_commits}</td>
               <td>{fmtHours(claudeHours(w))}h</td>
@@ -162,6 +164,12 @@ const updated = new Date(stats.generated + 'T00:00:00Z').toLocaleDateString('en-
       is invisible, and an agent commit that lost its attribution counts as by hand. Before September 2026
       I made no hand commits at all, so everything before then counts as AI-written. Lockfiles, vendored
       data, generated images and build output are excluded.
+    </li>
+    <li>
+      <b>Data.</b> Files that hold data rather than code are counted on their own, whoever committed them:
+      JSON, CSV and logs, synthetic database rows, test fixtures, evaluation scenarios and benchmark results.
+      They are left out of the AI share. Configuration files such as <code>package.json</code> still count
+      as code, and so does documentation.
     </li>
     <li>
       <b>Hours.</b> Local Claude Code and Gemini CLI sessions leave timestamped transcripts; time between messages

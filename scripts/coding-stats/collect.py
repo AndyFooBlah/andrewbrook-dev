@@ -5,6 +5,7 @@ Sources (all read locally, nothing leaves the machine except the output):
 
   git repos      lines/commits per week, split AI vs hand by the
                  "Co-Authored-By: Claude" trailer that Claude Code writes.
+                 Lines in data files are counted separately.
   transcripts    ~/.claude/projects/**/*.jsonl -> active minutes with Claude,
                  plus Gemini CLI chats and the Antigravity CLI prompt history
                  where they exist, for the same measures.
@@ -57,6 +58,26 @@ DEFAULTS = {
         "*.min.js", "*.min.css", "dist/**", "build/**", "node_modules/**",
         "public/charts/**", "vendor/**", "third_party/**", "*.pbxproj",
         "gradlew", "gradlew.bat",
+    ],
+    # Files that hold data rather than code. Their lines are counted on their
+    # own, whoever committed them. "*" also matches "/", so "*/data/*.txt" takes
+    # any depth. `not_data` wins: config files that happen to be JSON.
+    "data": [
+        "*.json", "*.jsonl", "*.ndjson", "*.geojson", "*.csv", "*.tsv", "*.bdf",
+        "*.log", "*.snap", "*.snapshot.txt",
+        "*seed*.sql", "*fixture*.sql", "*_data.sql", "*dump*.sql",
+        "data/*.txt", "*/data/*.txt", "data/*.yaml", "*/data/*.yaml",
+        "fixtures/*.txt", "*/fixtures/*.txt", "fixtures/*.html", "*/fixtures/*.html",
+        "fixtures/*.yaml", "*/fixtures/*.yaml",
+        "scenarios/*.yaml", "*/scenarios/*.yaml", "evals/*.yaml", "*/evals/*.yaml",
+    ],
+    "not_data": [
+        "package.json", "tsconfig*.json", "jsconfig*.json", "firebase.json",
+        "firebase-config.json", "firestore.indexes.json", "launch.json",
+        "settings*.json", "Contents.json", "metadata.json", "components.json",
+        "turbo.json", "vercel.json", "biome.json", "renovate.json",
+        "devcontainer.json", ".eslintrc.json", ".prettierrc.json", ".mcp.json",
+        "*.schema.json",
     ],
     "exclude_repos": [],           # glob patterns of checkouts to skip
     "ai_repos": [],                # checkouts where every commit is AI-written
@@ -116,9 +137,20 @@ def excluded(path: str, patterns: list[str]) -> bool:
     return False
 
 
+def new_path(path: str) -> str:
+    """The path after a rename; numstat writes `a/{old => new}/b` or `old => new`."""
+    path = re.sub(r"\{[^{}]* => ([^{}]*)\}", r"\1", path).replace("//", "/")
+    return path.split(" => ")[-1]
+
+
+def is_data(path: str, cfg: dict) -> bool:
+    return excluded(path, cfg["data"]) and not excluded(path, cfg["not_data"])
+
+
 def new_week() -> dict:
     return {
         "ai_added": 0, "ai_deleted": 0, "hand_added": 0, "hand_deleted": 0,
+        "data_added": 0, "data_deleted": 0,
         "ai_commits": 0, "hand_commits": 0,
         "claude_minutes": 0.0, "sessions": 0, "web_sessions": 0,
         "chores": {c: 0 for c in CHORE_CATEGORIES},
@@ -220,7 +252,12 @@ def collect_git(cfg: dict, weeks: dict) -> tuple[int, set[str]]:
                 parts = line.split("\t")
                 if len(parts) != 3 or parts[0] == "-":
                     continue
-                if excluded(parts[2], cfg["exclude"]):
+                path = new_path(parts[2])
+                if excluded(path, cfg["exclude"]):
+                    continue
+                if is_data(path, cfg):
+                    wk["data_added"] += int(parts[0])
+                    wk["data_deleted"] += int(parts[1])
                     continue
                 added += int(parts[0])
                 deleted += int(parts[1])
@@ -620,7 +657,8 @@ def main() -> None:
     with open(expand(args.config), encoding="utf-8") as fh:
         user = json.load(fh)
         cfg = {**DEFAULTS, **user}
-        cfg["exclude"] = DEFAULTS["exclude"] + list(user.get("exclude", []))
+        for key in ("exclude", "data", "not_data"):
+            cfg[key] = DEFAULTS[key] + list(user.get(key, []))
     if not cfg.get("repos"):
         sys.exit("config: 'repos' must list at least one local checkout")
 
