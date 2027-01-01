@@ -9,11 +9,17 @@ draft: false
 
 In March 2026 a benchmark called [SlopCodeBench](https://arxiv.org/abs/2603.24755) put numbers on a common complaint: AI coding agents write programs that work but are miserable to extend. Gabriel Orlanski and colleagues gave agents 20 problems, each released in three to eight stages, and made them build on their own earlier code. That code was about twice as complex and as redundant as human projects, and it usually got worse as it grew.
 
-I reran the benchmark on eight current models and on Gemini 3.1 Pro, the best Gemini model in March, then tried better prompts and teams of agents. Three things stood out.
+I reran the benchmark on eight current models and on Gemini 3.1 Pro, the best Gemini model in March, then tried better prompts. Three things stood out.
 
 ## 1. Code quality has nearly caught up
 
 The benchmark scores quality on two measures, and lower is better on both. *Erosion* is the share of a program's logic that sits in overly complex functions. *Verbosity* is the share of lines that are redundant or duplicated. With the paper's bare prompt, Claude Opus 5.6 already matched the human average on verbosity (0.15) and came closer than any other model on erosion (0.41 against 0.31).
+
+<figure class="chart">
+  <img src="/charts/slopcodebench-revisited/fig1-quality.svg" alt="Scatter plot of erosion against verbosity with the paper's bare prompt. Claude Opus 5.6 sits closest to the human average; GPT-6.3 Astra is next, and the other current models cluster with the paper's March 2026 models, higher on both measures." />
+</figure>
+
+*Blue marks the models I ran and gray the paper's. Arrows join each maker's model from early 2026 to its successor, and the green diamond is the paper's average for human projects.*
 
 Then I asked five of the models to clean up before handing over their work:
 
@@ -40,11 +46,17 @@ Asking agents to write tests first helped far less, unless the prompt also asked
 
 The decay has not gone away. Redundancy almost stopped growing under the cleanup prompt, but complexity still crept up on every model. Newer models also follow such prompts better: one that asked for both testing and cleanup cut erosion by 61% on Gemini 4 Neon but by only 32% on Gemini 3.1 Pro.
 
-## 2. "Frontier" says little here
+## 2. Cheap models keep up, and they cost far less
 
-DeepSeek's September release passed the benchmark's core tests, which cover what the specification states outright, at 51 of 93 stages. GPT-6.3 Astra passed at 51 too, and cost eight times as much. With the cleanup prompt, DeepSeek wrote less complex code than Opus 5.6 did without it, at a sixth of the cost. The prompt mattered more than the label, so test a model with your own prompts and tools before you pay for the name.
+DeepSeek's September release passed the benchmark's core tests, which cover what the specification states outright, at 51 of 93 stages. GPT-6.3 Astra passed at 51 too, and cost eight times as much. Gemini Helium passed at 53, one fewer than Claude Fable 5.2, at a seventh of the cost.
 
-Teams of agents did not pay either. Neither of the two designs I tried beat one agent with a good prompt, and they cost two to four times as much.
+<figure class="chart">
+  <img src="/charts/slopcodebench-revisited/cost.svg" style="min-width: 0; width: 100%; max-width: 560px" alt="Two bar charts of eight current models. Stages passing the core tests range only from 46 to 59 of 93, while cost per stage runs from $0.07 for DeepSeek's December release to $4.63 for Claude Fable 5.2." />
+</figure>
+
+*Each model ran once with the paper's bare prompt, so gaps of a few stages may be chance. Both DeepSeek rows are V4.1 Flash.*
+
+With the cleanup prompt, DeepSeek wrote less complex code than Opus 5.6 did without it, at a sixth of the cost. The prompt mattered more than the "frontier" label, so test a model with your own prompts and tools before you pay for the name.
 
 ## 3. Correctness is the next problem
 

@@ -23,4 +23,10 @@ sync_repo() { # repo-dir-name  source-subdir
 sync_repo agent-time-bench blog/charts
 sync_repo wind-spirit blog/charts
 
+# One figure from the SlopCodeBench report; the others stay in its repo.
+if [ -f ../slopcodebench-revisited/results/report/fig1-quality.svg ]; then
+  mkdir -p public/charts/slopcodebench-revisited
+  cp ../slopcodebench-revisited/results/report/fig1-quality.svg public/charts/slopcodebench-revisited/
+fi
+
 echo "done — reference charts in posts as /charts/<repo>/<file>.svg"
