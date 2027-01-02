@@ -2958,7 +2958,7 @@
    "spend": {
     "claude": 20.0,
     "jev": 0.0,
-    "cloud": 160.56,
+    "cloud": 160.55,
     "other": 0.0
    },
    "tokens": {
@@ -3118,7 +3118,7 @@
    },
    "chore_minutes": 1186,
    "spend": {
-    "claude": 112.78,
+    "claude": 111.69,
     "jev": 0.0,
     "cloud": 431.56,
     "other": 0.0
@@ -3152,57 +3152,57 @@
   },
   {
    "week": "2026-12-28",
-   "ai_added": 26035,
-   "ai_deleted": 4148,
+   "ai_added": 34789,
+   "ai_deleted": 4648,
    "hand_added": 0,
    "hand_deleted": 0,
-   "data_added": 44053,
-   "data_deleted": 1318,
-   "ai_commits": 364,
+   "data_added": 53368,
+   "data_deleted": 1361,
+   "ai_commits": 411,
    "hand_commits": 0,
-   "claude_minutes": 2763,
-   "sessions": 16,
+   "claude_minutes": 3074,
+   "sessions": 18,
    "web_sessions": 0,
    "chores": {
-    "terminal": 10,
-    "cloud-infra": 4,
-    "secrets-auth": 10,
+    "terminal": 13,
+    "cloud-infra": 5,
+    "secrets-auth": 12,
     "accounts-billing": 3,
     "dns-deploy": 0,
-    "manual-testing": 33,
-    "other": 31
+    "manual-testing": 47,
+    "other": 36
    },
-   "chore_minutes": 622,
+   "chore_minutes": 811,
    "spend": {
-    "claude": 14.99,
+    "claude": 16.08,
     "jev": 0.0,
-    "cloud": 623.14,
+    "cloud": 676.06,
     "other": 0.0
    },
    "tokens": {
     "claude-opus-5-5": {
-     "input": 11734,
-     "output": 4586856,
-     "cache_read": 973145097,
-     "cache_write": 27784180
+     "input": 11770,
+     "output": 4592888,
+     "cache_read": 974367387,
+     "cache_write": 28245528
     },
     "claude-fable-5-2": {
-     "input": 4782,
-     "output": 3021034,
-     "cache_read": 488367775,
-     "cache_write": 16752194
+     "input": 7760,
+     "output": 5844736,
+     "cache_read": 801110294,
+     "cache_write": 25549705
     },
     "claude-opus-5-6": {
-     "input": 9886,
-     "output": 6676449,
-     "cache_read": 1029896535,
-     "cache_write": 49863858
+     "input": 11780,
+     "output": 7938617,
+     "cache_read": 1213848070,
+     "cache_write": 57553348
     },
     "claude-haiku-5-5": {
-     "input": 574,
-     "output": 582927,
-     "cache_read": 4328913,
-     "cache_write": 6827502
+     "input": 662,
+     "output": 639649,
+     "cache_read": 4814227,
+     "cache_write": 7256796
     },
     "claude-sonnet-5-5": {
      "input": 100,
